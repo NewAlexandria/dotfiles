@@ -4,6 +4,8 @@ Personal research archiver for a single X (Twitter) account: timeline JSON, loca
 
 This copy lives in **dotfiles** at `~/.dotfiles/lib/x-archive`. The `xarchive` wrapper on `PATH` (`~/.dotfiles/bin/xarchive`) runs it. **Archive data, `accounts.db`, and `config.toml` stay outside this repo** — default example paths point at `~/src/scrapers/x-archive/`.
 
+`collect` (`~/.dotfiles/bin/collect`) saves a Reddit or Instagram post from this same tree. It uses the Python environment at `~/src/scrapers/x-archive/reddit-dl/.venv`.
+
 ## Prerequisites
 
 - Python 3.11+

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/../lib/x-archive" && pwd)"
+PY="${COLLECT_PYTHON:-$HOME/src/scrapers/x-archive/reddit-dl/.venv/bin/python}"
+
+if [[ ! -x "$PY" ]]; then
+  echo "collect: missing $PY" >&2
+  echo "create it with: python3.15 -m venv $HOME/src/scrapers/x-archive/reddit-dl/.venv && $HOME/src/scrapers/x-archive/reddit-dl/.venv/bin/pip install -e $HOME/src/scrapers/x-archive/reddit-dl" >&2
+  exit 1
+fi
+
+export PYTHONPATH="$ROOT/collect/src:$ROOT/reddit-dl${PYTHONPATH:+:$PYTHONPATH}"
+exec "$PY" -m collect "$@"
