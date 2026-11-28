@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
+from collect.dezoomify import download_image, fetch_item, looks_like_zoom
 from collect.model import CollectError, Item, host_of
 from collect.instagram import download_item, metadata_item
 from reddit_dl.download import collection_directory, post_directory
@@ -72,6 +73,21 @@ class RedditSource(Source):
         return post_directory(parent, post)
 
 
+class DezoomifySource(Source):
+    """Zoomable images from museums, libraries, and other tile viewers."""
+
+    kind = "zoom"
+
+    def matches(self, url: str) -> bool:
+        return looks_like_zoom(url)
+
+    def fetch(self, url: str, ctx: Context) -> Item:
+        return fetch_item(url)
+
+    def save(self, url: str, item: Item, directory: Path, ctx: Context) -> None:
+        download_image(url, directory, item.title)
+
+
 class InstagramSource(Source):
     kind = "instagram"
 
@@ -86,13 +102,24 @@ class InstagramSource(Source):
         download_item(url, directory, ctx.cookies_from_browser)
 
 
-SOURCES: list[Source] = [RedditSource(), InstagramSource()]
+SOURCES: list[Source] = [RedditSource(), InstagramSource(), DezoomifySource()]
 
 
-def find_source(url: str, sources: list[Source] | None = None) -> Source | None:
-    for source in SOURCES if sources is None else sources:
+def find_source(
+    url: str,
+    sources: list[Source] | None = None,
+    *,
+    zoom: bool = False,
+) -> Source | None:
+    """Reddit and Instagram win on their hosts. ``zoom`` catches a plain viewer page."""
+    pool = SOURCES if sources is None else sources
+    for source in pool:
         if source.matches(url):
             return source
+    if zoom:
+        for source in pool:
+            if source.kind == "zoom":
+                return source
     return None
 
 

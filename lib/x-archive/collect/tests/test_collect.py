@@ -11,10 +11,11 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT.parent / "reddit-dl"))
 
 from collect.cli import collect_urls
+from collect.dezoomify import address_id, title_from_events, title_from_url
 from collect.dispatch import choose_directory, site_of
 from collect.instagram import error_from_gallery_dl, is_login_wall, item_from_metadata, parse_dump
 from collect.model import Item
-from collect.sources import Context, Source
+from collect.sources import Context, Source, find_source
 
 
 class SiteTests(unittest.TestCase):
@@ -29,6 +30,37 @@ class SiteTests(unittest.TestCase):
 
     def test_other_host_is_unknown(self):
         self.assertEqual(site_of("https://example.com/post/1"), "")
+
+    def test_zoom_descriptors_match_and_reddit_still_wins(self):
+        self.assertEqual(site_of("https://example.org/iiif/painting/info.json"), "zoom")
+        self.assertEqual(site_of("https://library.example/tiles/page.dzi"), "zoom")
+        self.assertEqual(site_of("https://maps.example/img?FIF=/photo.tif"), "zoom")
+        self.assertEqual(
+            site_of("https://www.reddit.com/r/museum/comments/abc123/info.json"),
+            "reddit",
+        )
+        self.assertIsNone(find_source("https://museum.example/viewer/123"))
+        zoom = find_source("https://museum.example/viewer/123", zoom=True)
+        self.assertIsNotNone(zoom)
+        self.assertEqual(zoom.kind, "zoom")
+        reddit = find_source("https://redd.it/1y6dq5n", zoom=True)
+        self.assertEqual(reddit.kind, "reddit")
+
+
+class ZoomTitleTests(unittest.TestCase):
+    def test_manifest_title_beats_the_url(self):
+        url = "https://example.org/iiif/painting/info.json"
+        title = title_from_events([{"kind": "metadata", "manifest_title": "Portrait of a lady"}], url)
+        self.assertEqual(title, "Portrait of a lady")
+
+    def test_url_fallback_skips_generic_filename(self):
+        self.assertEqual(title_from_url("https://example.org/iiif/painting/info.json"), "painting")
+        self.assertEqual(title_from_url("https://library.example/tiles/altar.dzi"), "altar")
+
+    def test_address_id_is_stable(self):
+        url = "https://example.org/iiif/painting/info.json"
+        self.assertEqual(address_id(url), address_id(url))
+        self.assertEqual(len(address_id(url)), 10)
 
 
 class MetadataTests(unittest.TestCase):

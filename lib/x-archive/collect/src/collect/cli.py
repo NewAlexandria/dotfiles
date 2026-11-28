@@ -22,6 +22,7 @@ def main(argv: list[str] | None = None) -> int:
             cookies_from_browser=args.cookies_from_browser,
             force=args.force,
             dry_run=args.dry_run,
+            zoom=args.zoom,
             interactive=_interactive(),
         )
     except CollectError as exc:
@@ -43,6 +44,7 @@ def collect_urls(
     cookies_from_browser: str | None = None,
     force: bool = False,
     dry_run: bool = False,
+    zoom: bool = False,
     interactive: bool = False,
     folder_index=None,
     pick=None,
@@ -61,7 +63,7 @@ def collect_urls(
     failures = 0
     wrote = 0
     for url in urls:
-        source = find_source(url, active)
+        source = find_source(url, active, zoom=zoom)
         if source is None:
             print(f"error: {url}: no collector for {host_of(url) or url}", file=sys.stderr)
             failures += 1
@@ -97,9 +99,9 @@ def collect_urls(
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="collect",
-        description="Save a Reddit or Instagram post into a chosen archive folder.",
+        description="Save a Reddit, Instagram, or zoomable archive image into a chosen folder.",
     )
-    parser.add_argument("urls", nargs="+", help="Post URL from a supported site")
+    parser.add_argument("urls", nargs="+", help="Post or zoomable-image URL")
     parser.add_argument(
         "-o",
         "--out",
@@ -111,6 +113,11 @@ def _parser() -> argparse.ArgumentParser:
         "--cookies-from-browser",
         default=None,
         help="Browser whose Instagram cookies gallery-dl should use (safari, chrome, firefox)",
+    )
+    parser.add_argument(
+        "--zoom",
+        action="store_true",
+        help="Treat a viewer page as a zoomable museum or archive image",
     )
     parser.add_argument("--force", action="store_true", help="Replace Reddit files that already exist")
     parser.add_argument("--dry-run", action="store_true", help="Choose a folder and do not download")
