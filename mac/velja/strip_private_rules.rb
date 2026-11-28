@@ -10,9 +10,14 @@ private_rules = JSON.parse(File.read(private_json_path))
 private_ids = private_rules.map { |r| JSON.parse(r)["id"] rescue nil }.compact
 exit 0 if private_ids.empty?
 
-current_rules_json = `plutil -extract rules json -o - '#{plist_path}' 2>/dev/null`
-current_rules = current_rules_json.strip.empty? ? [] : JSON.parse(current_rules_json)
+# Velja also keeps a copy under rulesBackup. Filter both, or the backup is committed intact.
+%w[rules rulesBackup].each do |key|
+  current_rules_json = `plutil -extract #{key} json -o - '#{plist_path}' 2>/dev/null`
+  next if current_rules_json.strip.empty?
 
-filtered = current_rules.reject { |r| private_ids.include?(JSON.parse(r)["id"]) rescue false }
+  current_rules = JSON.parse(current_rules_json)
+  filtered = current_rules.reject { |r| private_ids.include?(JSON.parse(r)["id"]) rescue false }
+  next if filtered == current_rules
 
-system("plutil -replace rules -json '#{JSON.generate(filtered)}' '#{plist_path}'")
+  system("plutil -replace #{key} -json '#{JSON.generate(filtered)}' '#{plist_path}'")
+end
