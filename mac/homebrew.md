@@ -65,6 +65,8 @@ Added to keep that record. nmap finds hosts. This Mac's ARP table also records a
 
 Compile for a Gowin, Lattice, or AMD 7-series board without the vendor IDE. Synthesis is the `yosys` formula. The row names the bitstream project and the nextpnr place-and-route build. Read that entry. None of these are installed.
 
+The nightly bundle of this toolchain, and the wider open-source digital design set, is [oss-cad-suite-build](https://github.com/YosysHQ/oss-cad-suite-build). It is not a Homebrew formula.
+
 | Family | Read | Place and route |
 | --- | --- | --- |
 | Gowin Little Bee, Arora | `apicula` | `nextpnr-himbaechel` |
