@@ -131,3 +131,17 @@ Added as the maintained 7-series toolchain: the live Project X-Ray database plus
 
 - Database: https://github.com/openXC7/prjxray. Place and route: https://github.com/openXC7/nextpnr. The older `nextpnr-xilinx` repo is archived.
 - Same families as `prjxray`, plus a Virtex-7 branch. VTR is the other place-and-route path. Install from those repos when asked.
+
+## SBOM headers for audits
+
+Assemble an SBOM and fill its document header so a later audit has a complete record. Read `sbomasm`.
+
+### sbomasm
+
+Curated formula. https://github.com/interlynk-io/sbomasm#why-sbomasm
+
+Added to keep SBOMs compliant for audits. It merges SBOMs from several sources and edits the document metadata those audits expect. SPDX 2.3, SPDX 3.0 JSON-LD, and CycloneDX.
+
+- `sbomasm assemble` merges several SBOMs into one. Pass a primary when that SBOM should stay the root and the others nest under it.
+- `sbomasm edit --subject document` fills the header: supplier, author, tool, and timestamp. `--missing` writes a field only when it is absent.
+- `sbomasm rm` strips a sensitive field or component before the SBOM is shared. `sbomasm enrich` fills missing licenses from ClearlyDefined.
