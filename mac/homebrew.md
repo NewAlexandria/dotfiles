@@ -30,3 +30,18 @@ Added to make the tri-tone and multitone plates for a `layout-department` file. 
 - PDF mode splits images from text and vectors. Turn it off to rasterize the whole page.
 - Opacity lightens a plate. Halftone or dithering cuts heavy coverage (aim about 180–240 total for 3–4 inks). Posterize flattens color. Trapping helps adjacent colors.
 - Export greyscales or a PSD to edit levels or curves. Layout Department marks stay on the matching ink layer.
+
+## Touchpad feedback for GUI actions
+
+Design a profile that maps a feel to a GUI action. Read `tactile`.
+
+### tactile
+
+Curated cask. https://github.com/Mason363/Tactile
+
+Added to design those profiles. A menu-bar app that ticks a Force Touch trackpad when the cursor enters a control, in any app.
+
+- Give each kind of control its own waveform: a preset, one you tap out, or one you draw. Close and Delete warn. A checked box or the selected tab adds a pulse.
+- Also tick screen edges, window borders, leaving a control, and keys or shortcuts you record.
+- Save a profile, switch it from the menu bar, and share it as JSON. The Playground tries it on sample controls.
+- Grant Accessibility. macOS 14.6 or later. The optional Chrome extension catches web buttons the system tree misses.
