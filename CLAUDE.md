@@ -26,7 +26,7 @@ XDG-native configs tracked in the repo:
 
 `Brewfile` is the manifest for `brew bundle`. It is in the skiplist so it is not symlinked. Run `brew bundle --file=~/.dotfiles/Brewfile` to install everything. The `brewdump` shell function (in `functions_osx.sh`) exports current brew state to `Brewfile_new` for comparison.
 
-`mac/homebrew.md` is the dictionary. Record a package there only when one is named, whether it is already installed or curated for a later job. Write each entry by hand.
+`mac/homebrew.md` is the dictionary. Record a package there only when one is named, whether it is already installed or curated for a later job. Write each entry by hand. The file header says how to route a job through a group to the entries. Each entry says why the package was added, what to use it for, and how to use the features that matter.
 
 ## Repo structure
 
