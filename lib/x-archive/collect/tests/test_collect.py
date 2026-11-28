@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT.parent / "reddit-dl"))
 
 from collect.cli import collect_urls
-from collect.dezoomify import address_id, title_from_events, title_from_url
+from collect.dezoomify import address_id, download_args, prefer_executable, title_from_events, title_from_url
 from collect.dispatch import choose_directory, site_of
 from collect.instagram import error_from_gallery_dl, is_login_wall, item_from_metadata, parse_dump
 from collect.model import Item
@@ -61,6 +61,26 @@ class ZoomTitleTests(unittest.TestCase):
         url = "https://example.org/iiif/painting/info.json"
         self.assertEqual(address_id(url), address_id(url))
         self.assertEqual(len(address_id(url)), 10)
+
+    def test_save_uses_the_v3_cli_flags(self):
+        args = download_args("https://example.org/iiif/painting/info.json", Path("/tmp/out/painting.jpg"))
+        self.assertEqual(
+            args,
+            [
+                "--largest",
+                "--retries",
+                "5",
+                "--overwrite",
+                "--json",
+                "https://example.org/iiif/painting/info.json",
+                "/tmp/out/painting.jpg",
+            ],
+        )
+
+    def test_installed_cli_is_preferred(self):
+        self.assertEqual(prefer_executable({"dezoomify", "dezoomify-cli"}), "dezoomify-cli")
+        self.assertEqual(prefer_executable({"dezoomify"}), "dezoomify")
+        self.assertIsNone(prefer_executable(set()))
 
 
 class MetadataTests(unittest.TestCase):

@@ -14,9 +14,10 @@ from collect.model import CollectError, Item, host_of
 from reddit_dl.extract import safe_slug
 
 _INSTALL = (
-    "dezoomify is not on PATH. Install the Dezoomify v3 CLI from "
-    "https://github.com/lovasoa/dezoomify/releases"
+    "dezoomify-cli is not on PATH. Install the Dezoomify v3 CLI with: "
+    "brew install dezoomify-cli"
 )
+_EXECUTABLES = ("dezoomify-cli", "dezoomify")
 
 _TITLE_KEYS = (
     "title",
@@ -59,17 +60,19 @@ def looks_like_zoom(url: str) -> bool:
 
 
 def fetch_item(url: str) -> Item:
-    completed = run_dezoomify(["--json", "--largest", url])
-    title = title_from_events(parse_events(completed.stdout), url)
-    return Item(kind="zoom", title=title, item_id=address_id(url))
+    # The CLI has no metadata-only mode: --json still saves an image.
+    # The folder list uses the address, then one download writes the file.
+    return Item(kind="zoom", title=title_from_url(url), item_id=address_id(url))
 
 
 def download_image(url: str, directory: Path, title: str) -> None:
     directory.mkdir(parents=True, exist_ok=True)
     outfile = directory / f"{safe_slug(title)}.jpg"
-    run_dezoomify(
-        ["--largest", "--retries", "5", "--overwrite", url, str(outfile)]
-    )
+    run_dezoomify(download_args(url, outfile))
+
+
+def download_args(url: str, outfile: Path) -> list[str]:
+    return ["--largest", "--retries", "5", "--overwrite", "--json", url, str(outfile)]
 
 
 def title_from_events(events: list, url: str) -> str:
@@ -117,8 +120,23 @@ def parse_events(stdout: str) -> list:
     return events
 
 
+def prefer_executable(available: set[str]) -> str | None:
+    for name in _EXECUTABLES:
+        if name in available:
+            return name
+    return None
+
+
+def resolve_executable() -> str | None:
+    for name in _EXECUTABLES:
+        found = shutil.which(name)
+        if found:
+            return found
+    return None
+
+
 def run_dezoomify(args: list[str]) -> subprocess.CompletedProcess[str]:
-    executable = shutil.which("dezoomify")
+    executable = resolve_executable()
     if executable is None:
         raise CollectError(_INSTALL)
     completed = subprocess.run(
