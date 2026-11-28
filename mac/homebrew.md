@@ -45,3 +45,18 @@ Added to design those profiles. A menu-bar app that ticks a Force Touch trackpad
 - Also tick screen edges, window borders, leaving a control, and keys or shortcuts you record.
 - Save a profile, switch it from the menu bar, and share it as JSON. The Playground tries it on sample controls.
 - Grant Accessibility. macOS 14.6 or later. The optional Chrome extension catches web buttons the system tree misses.
+
+## Network device history
+
+Devices that appear on this Mac, including ones that do not answer a scan, and the history of those appearances. Read `lan-orangutan`.
+
+### lan-orangutan
+
+Curated formula. https://github.com/291-Group/LAN-Orangutan
+
+Added to keep that record. nmap finds hosts. This Mac's ARP table also records a device that never answers the scan.
+
+- `brew services start lan-orangutan`, or `orangutan serve`. Dashboard at `http://localhost:291`; set a password on first open. Use sudo when you want MAC addresses and vendors.
+- Each device stores first seen and last seen. `orangutan list --offline` lists devices quiet for an hour. `orangutan snapshot save` and `snapshot compare` show what arrived or left.
+- Mark the devices you expect. A new appearance, or an expected device gone missing, can notify a JSON webhook (Telegram, Discord, Slack, ntfy, Home Assistant).
+- Labels, groups, and your own hostnames stick across scans. On macOS, run the formula. Docker Desktop cannot see the LAN.
