@@ -1,0 +1,1932 @@
+{
+  "groups": [
+    {
+      "name": "Terminal Layout",
+      "job": "Keep persistent terminal sessions.",
+      "tools": [
+        "cmux",
+        "tmux"
+      ]
+    },
+    {
+      "name": "Machine setup",
+      "job": "Inspect packages, default apps, and machine bootstrap tools.",
+      "tools": [
+        "mas",
+        "brew-new-formulae",
+        "xquartz",
+        "suspicious-package",
+        "stow"
+      ]
+    },
+    {
+      "name": "Git",
+      "job": "Inspect history, host pull requests, and review diffs.",
+      "tools": [
+        "svn",
+        "gh",
+        "reattach-to-user-namespace",
+        "hub",
+        "git-lfs",
+        "legit",
+        "git-delta",
+        "diff-so-fancy"
+      ]
+    },
+    {
+      "name": "auth",
+      "job": "Handle keys, OTP, VPN, and local firewall prompts.",
+      "tools": [
+        "lulu",
+        "oath-toolkit",
+        "pinentry-mac",
+        "gpg-suite",
+        "git-secret",
+        "openvpn-connect",
+        "gnupg"
+      ]
+    },
+    {
+      "name": "Window and input",
+      "job": "Move windows and remap keys or keyboards.",
+      "tools": [
+        "rectangle",
+        "karabiner-elements",
+        "kiibohd-configurator"
+      ]
+    },
+    {
+      "name": "Language runtimes",
+      "job": "Install and switch language versions, then run those languages.",
+      "tools": [
+        "asdf",
+        "ruby-install",
+        "rbenv",
+        "rbenv-gemset",
+        "ruby-build",
+        "rust",
+        "scala",
+        "yarn",
+        "openjdk",
+        "visualvm",
+        "miniconda",
+        "r-app",
+        "racket",
+        "protege"
+      ]
+    },
+    {
+      "name": "Cloud",
+      "job": "Talk to AWS from the shell.",
+      "tools": [
+        "awscli",
+        "aws-sam-cli"
+      ]
+    },
+    {
+      "name": "hardware",
+      "job": "Write disk images to removable media.",
+      "tools": [
+        "balenaetcher"
+      ]
+    },
+    {
+      "name": "Virtualization",
+      "job": "Run containers, VMs, and Kubernetes.",
+      "tools": [
+        "devspace",
+        "docker-compose",
+        "docker-machine",
+        "orbstack",
+        "virtualbox",
+        "minikube",
+        "kubernetes-cli",
+        "kubectl",
+        "k9s",
+        "argo",
+        "avro-tools",
+        "kafka",
+        "rabbitmq",
+        "redis"
+      ]
+    },
+    {
+      "name": "Agents",
+      "job": "Run local or hosted coding agents and local models.",
+      "tools": [
+        "claude-code",
+        "claude",
+        "claude-island",
+        "claudebar",
+        "cursor",
+        "gemini-cli",
+        "chatgpt",
+        "ollama",
+        "ollama-app"
+      ]
+    },
+    {
+      "name": "Editors",
+      "job": "Edit code and notebooks.",
+      "tools": [
+        "vim",
+        "visual-studio-code",
+        "jupyterlab"
+      ]
+    },
+    {
+      "name": "database",
+      "job": "Query and inspect databases.",
+      "tools": [
+        "datagrip",
+        "db-browser-for-sqlite",
+        "sqlite",
+        "freetds",
+        "mysql",
+        "nginx",
+        "postgresql",
+        "mongocli"
+      ]
+    },
+    {
+      "name": "Terminal Utils",
+      "job": "View, search, fetch, and reshape files from the shell.",
+      "tools": [
+        "bat",
+        "curl",
+        "eza",
+        "fzf",
+        "ijq",
+        "jq",
+        "lsd",
+        "mosh",
+        "python-yq",
+        "socat",
+        "tree",
+        "wget",
+        "progress"
+      ]
+    },
+    {
+      "name": "Transfer",
+      "job": "Move files over BitTorrent, I2P, or IPFS.",
+      "tools": [
+        "transmission",
+        "i2p"
+      ]
+    },
+    {
+      "name": "Browsers",
+      "job": "Open pages and drive a browser from tests.",
+      "tools": [
+        "google-chrome",
+        "chromedriver",
+        "firefox@nightly",
+        "firefox",
+        "safari-technology-preview",
+        "tor-browser",
+        "opera",
+        "brave-browser@nightly"
+      ]
+    },
+    {
+      "name": "Chat",
+      "job": "Read or send chat from a terminal or desktop app.",
+      "tools": [
+        "irssi",
+        "zoom",
+        "discord",
+        "cocoapods",
+        "duti",
+        "ios-deploy",
+        "ideviceinstaller"
+      ]
+    },
+    {
+      "name": "Network",
+      "job": "Inspect DNS, hosts, tunnels, and packets.",
+      "tools": [
+        "postman",
+        "ngrok",
+        "dnsmasq",
+        "dnsviz",
+        "doggo",
+        "ettercap",
+        "ncdu",
+        "nmap",
+        "nzbvortex",
+        "wireshark-app",
+        "tailscale"
+      ]
+    },
+    {
+      "name": "Text and search",
+      "job": "Search code, transform text, and compare files.",
+      "tools": [
+        "aspell",
+        "pcre2",
+        "colordiff",
+        "cscope",
+        "ctags",
+        "the_silver_searcher",
+        "ack",
+        "gawk",
+        "awk",
+        "parallel"
+      ]
+    },
+    {
+      "name": "Documents and images",
+      "job": "Read, convert, OCR, and compare documents and images.",
+      "tools": [
+        "poppler",
+        "potrace",
+        "aview",
+        "markdown",
+        "tesseract",
+        "imagemagick",
+        "djvu2pdf",
+        "djvulibre",
+        "pdf-diff",
+        "libxml2",
+        "tidy-html5",
+        "libheif",
+        "mactex",
+        "latexit",
+        "macdown"
+      ]
+    },
+    {
+      "name": "Archives",
+      "job": "Pack and unpack archives.",
+      "tools": [
+        "p7zip",
+        "xz"
+      ]
+    },
+    {
+      "name": "Build",
+      "job": "Configure and compile projects.",
+      "tools": [
+        "automake",
+        "cmake",
+        "gradle",
+        "maven",
+        "llvm"
+      ]
+    },
+    {
+      "name": "Graphics",
+      "job": "Draw diagrams and edit images or 3D scenes.",
+      "tools": [
+        "blender",
+        "graphviz",
+        "plantuml",
+        "inkscape",
+        "gimp",
+        "sketch",
+        "drawio",
+        "d2"
+      ]
+    },
+    {
+      "name": "Media",
+      "job": "Download, convert, and play audio and video.",
+      "tools": [
+        "vlc",
+        "ffmpeg",
+        "yt-dlp",
+        "gallery-dl"
+      ]
+    },
+    {
+      "name": "iOS devices",
+      "job": "Install and inspect iOS apps and devices.",
+      "tools": [
+        "libimobiledevice"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "cmux",
+      "kind": "cask",
+      "group": "Terminal Layout",
+      "command": "open -a cmux",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Use the cmux terminal app for persistent sessions.",
+      "card": "cards/cmux.md"
+    },
+    {
+      "name": "mas",
+      "kind": "brew",
+      "group": "Machine setup",
+      "command": "mas",
+      "prefer": null,
+      "dictionary": false,
+      "job": "List, install, and upgrade Mac App Store apps from the shell.",
+      "card": "cards/mas.md"
+    },
+    {
+      "name": "svn",
+      "kind": "brew",
+      "group": "Git",
+      "command": "svn",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Work with a Subversion checkout.",
+      "card": "cards/svn.md"
+    },
+    {
+      "name": "brew-new-formulae",
+      "kind": "brew",
+      "group": "Machine setup",
+      "command": "brew-new-formulae",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Find Homebrew formulae that are new or not yet installed.",
+      "card": "cards/brew-new-formulae.md"
+    },
+    {
+      "name": "lulu",
+      "kind": "cask",
+      "group": "auth",
+      "command": "open -a LuLu",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Inspect the LuLu outbound firewall.",
+      "card": "cards/lulu.md"
+    },
+    {
+      "name": "rectangle",
+      "kind": "cask",
+      "group": "Window and input",
+      "command": "open -a Rectangle",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Move and resize windows with Rectangle.",
+      "card": "cards/rectangle.md"
+    },
+    {
+      "name": "karabiner-elements",
+      "kind": "cask",
+      "group": "Window and input",
+      "command": "open -a \"Karabiner-Elements\"",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Remap keys with Karabiner-Elements.",
+      "card": "cards/karabiner-elements.md"
+    },
+    {
+      "name": "kiibohd-configurator",
+      "kind": "cask",
+      "group": "Window and input",
+      "command": "open -a \"Kiibohd Configurator\"",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Configure a Kiibohd keyboard.",
+      "card": "cards/kiibohd-configurator.md"
+    },
+    {
+      "name": "asdf",
+      "kind": "brew",
+      "group": "Language runtimes",
+      "command": "asdf",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Switch language runtimes from the versions in `.tool-versions`.",
+      "card": "cards/asdf.md"
+    },
+    {
+      "name": "ruby-install",
+      "kind": "brew",
+      "group": "Language runtimes",
+      "command": "ruby-install",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Install a Ruby version outside rbenv.",
+      "card": "cards/ruby-install.md"
+    },
+    {
+      "name": "rbenv",
+      "kind": "brew",
+      "group": "Language runtimes",
+      "command": "rbenv",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Switch the Ruby version for a project.",
+      "card": "cards/rbenv.md"
+    },
+    {
+      "name": "rbenv-gemset",
+      "kind": "brew",
+      "group": "Language runtimes",
+      "command": "rbenv-gemset",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Isolate gem sets under rbenv.",
+      "card": "cards/rbenv-gemset.md"
+    },
+    {
+      "name": "ruby-build",
+      "kind": "brew",
+      "group": "Language runtimes",
+      "command": "ruby-build",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Install a Ruby version for rbenv.",
+      "card": "cards/ruby-build.md"
+    },
+    {
+      "name": "rust",
+      "kind": "brew",
+      "group": "Language runtimes",
+      "command": "rustc",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Compile and run Rust with rustc and cargo.",
+      "card": "cards/rust.md"
+    },
+    {
+      "name": "scala",
+      "kind": "brew",
+      "group": "Language runtimes",
+      "command": "scala",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Run the Scala REPL or compiler.",
+      "card": "cards/scala.md"
+    },
+    {
+      "name": "yarn",
+      "kind": "brew",
+      "group": "Language runtimes",
+      "command": "yarn",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Install and run JavaScript packages with Yarn.",
+      "card": "cards/yarn.md"
+    },
+    {
+      "name": "awscli",
+      "kind": "brew",
+      "group": "Cloud",
+      "command": "aws",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Call AWS APIs from the shell.",
+      "card": "cards/awscli.md"
+    },
+    {
+      "name": "aws-sam-cli",
+      "kind": "brew",
+      "group": "Cloud",
+      "command": "sam",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Build and invoke AWS SAM applications locally.",
+      "card": "cards/aws-sam-cli.md"
+    },
+    {
+      "name": "balenaetcher",
+      "kind": "cask",
+      "group": "hardware",
+      "command": "open -a Etcher",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Write a disk image to a USB drive with Etcher.",
+      "card": "cards/balenaetcher.md"
+    },
+    {
+      "name": "devspace",
+      "kind": "brew",
+      "group": "Virtualization",
+      "command": "devspace",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Develop against a Kubernetes cluster with DevSpace.",
+      "card": "cards/devspace.md"
+    },
+    {
+      "name": "gh",
+      "kind": "brew",
+      "group": "Git",
+      "command": "gh",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Work with GitHub pull requests, issues, checks, and releases.",
+      "card": "cards/gh.md"
+    },
+    {
+      "name": "openjdk",
+      "kind": "brew",
+      "group": "Language runtimes",
+      "command": "java",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Run Java tools from the Homebrew JDK.",
+      "card": "cards/openjdk.md"
+    },
+    {
+      "name": "xquartz",
+      "kind": "cask",
+      "group": "Machine setup",
+      "command": "open -a XQuartz",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Run X11 apps on macOS through XQuartz.",
+      "card": "cards/xquartz.md"
+    },
+    {
+      "name": "suspicious-package",
+      "kind": "cask",
+      "group": "Machine setup",
+      "command": "open -a \"Suspicious Package\"",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Inspect a macOS installer package before opening it.",
+      "card": "cards/suspicious-package.md"
+    },
+    {
+      "name": "visualvm",
+      "kind": "cask",
+      "group": "Language runtimes",
+      "command": "open -a VisualVM",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Profile a running JVM with VisualVM.",
+      "card": "cards/visualvm.md"
+    },
+    {
+      "name": "claude-code",
+      "kind": "brew",
+      "group": "Agents",
+      "command": "claude",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Run Claude Code from the terminal.",
+      "card": "cards/claude-code.md"
+    },
+    {
+      "name": "claude",
+      "kind": "cask",
+      "group": "Agents",
+      "command": "open -a Claude",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Open the Claude desktop app.",
+      "card": "cards/claude.md"
+    },
+    {
+      "name": "claude-island",
+      "kind": "cask",
+      "group": "Agents",
+      "command": "open -a Claude",
+      "prefer": "claude-code",
+      "dictionary": false,
+      "job": "Claude Island companion UI.",
+      "card": "cards/claude-island.md"
+    },
+    {
+      "name": "claudebar",
+      "kind": "cask",
+      "group": "Agents",
+      "command": "open -a ClaudeBar",
+      "prefer": "claude-code",
+      "dictionary": false,
+      "job": "Claude menu-bar companion.",
+      "card": "cards/claudebar.md"
+    },
+    {
+      "name": "cursor",
+      "kind": "cask",
+      "group": "Agents",
+      "command": "cursor",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Open a folder or file in Cursor.",
+      "card": "cards/cursor.md"
+    },
+    {
+      "name": "gemini-cli",
+      "kind": "brew",
+      "group": "Agents",
+      "command": "gemini",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Run Gemini CLI from the terminal.",
+      "card": "cards/gemini-cli.md"
+    },
+    {
+      "name": "chatgpt",
+      "kind": "cask",
+      "group": "Agents",
+      "command": "open -a ChatGPT",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Open the ChatGPT desktop app.",
+      "card": "cards/chatgpt.md"
+    },
+    {
+      "name": "ollama",
+      "kind": "brew",
+      "group": "Agents",
+      "command": "ollama",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Run local models through Ollama.",
+      "card": "cards/ollama.md"
+    },
+    {
+      "name": "ollama-app",
+      "kind": "cask",
+      "group": "Agents",
+      "command": "ollama",
+      "prefer": "ollama",
+      "dictionary": false,
+      "job": "Ollama menu-bar app for local models.",
+      "card": "cards/ollama-app.md"
+    },
+    {
+      "name": "vim",
+      "kind": "brew",
+      "group": "Editors",
+      "command": "vim",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Edit a file in Vim when a GUI editor is the wrong tool.",
+      "card": "cards/vim.md"
+    },
+    {
+      "name": "visual-studio-code",
+      "kind": "cask",
+      "group": "Editors",
+      "command": "code",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Open a folder or file in Visual Studio Code.",
+      "card": "cards/visual-studio-code.md"
+    },
+    {
+      "name": "jupyterlab",
+      "kind": "brew",
+      "group": "Editors",
+      "command": "jupyter",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Open or run Jupyter notebooks.",
+      "card": "cards/jupyterlab.md"
+    },
+    {
+      "name": "miniconda",
+      "kind": "cask",
+      "group": "Language runtimes",
+      "command": "/opt/homebrew/anaconda3/bin/conda",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Use the Miniconda Python distribution.",
+      "card": "cards/miniconda.md"
+    },
+    {
+      "name": "datagrip",
+      "kind": "cask",
+      "group": "database",
+      "command": "open -a DataGrip",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Open a database in DataGrip.",
+      "card": "cards/datagrip.md"
+    },
+    {
+      "name": "db-browser-for-sqlite",
+      "kind": "cask",
+      "group": "database",
+      "command": "open -a \"DB Browser for SQLite\"",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Open a SQLite file in DB Browser.",
+      "card": "cards/db-browser-for-sqlite.md"
+    },
+    {
+      "name": "sqlite",
+      "kind": "brew",
+      "group": "database",
+      "command": "sqlite3",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Query a SQLite database file.",
+      "card": "cards/sqlite.md"
+    },
+    {
+      "name": "freetds",
+      "kind": "brew",
+      "group": "database",
+      "command": "tsql",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Query Microsoft SQL Server or Sybase with tsql.",
+      "card": "cards/freetds.md"
+    },
+    {
+      "name": "mysql",
+      "kind": "brew",
+      "group": "database",
+      "command": "mysql",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Query the local MySQL service.",
+      "card": "cards/mysql.md"
+    },
+    {
+      "name": "nginx",
+      "kind": "brew",
+      "group": "database",
+      "command": "nginx",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Run or check the local nginx service.",
+      "card": "cards/nginx.md"
+    },
+    {
+      "name": "postgresql",
+      "kind": "brew",
+      "group": "database",
+      "command": "/opt/homebrew/opt/postgresql/bin/psql",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Query PostgreSQL with psql.",
+      "card": "cards/postgresql.md"
+    },
+    {
+      "name": "mongocli",
+      "kind": "brew",
+      "group": "database",
+      "command": "mongocli",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Manage MongoDB Atlas or Cloud Manager from the shell.",
+      "card": "cards/mongocli.md"
+    },
+    {
+      "name": "bat",
+      "kind": "brew",
+      "group": "Terminal Utils",
+      "command": "bat",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Read a file with highlighting and line numbers.",
+      "card": "cards/bat.md"
+    },
+    {
+      "name": "curl",
+      "kind": "brew",
+      "group": "Terminal Utils",
+      "command": "curl",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Fetch a URL or call an HTTP API.",
+      "card": "cards/curl.md"
+    },
+    {
+      "name": "eza",
+      "kind": "brew",
+      "group": "Terminal Utils",
+      "command": "eza",
+      "prefer": null,
+      "dictionary": false,
+      "job": "List directory contents with more structure than ls.",
+      "card": "cards/eza.md"
+    },
+    {
+      "name": "fzf",
+      "kind": "brew",
+      "group": "Terminal Utils",
+      "command": "fzf",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Fuzzy-filter a list on stdin.",
+      "card": "cards/fzf.md"
+    },
+    {
+      "name": "ijq",
+      "kind": "brew",
+      "group": "Terminal Utils",
+      "command": "ijq",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Explore a JSON document interactively with jq filters.",
+      "card": "cards/ijq.md"
+    },
+    {
+      "name": "jq",
+      "kind": "brew",
+      "group": "Terminal Utils",
+      "command": "jq",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Parse, filter, and rewrite JSON.",
+      "card": "cards/jq.md"
+    },
+    {
+      "name": "lsd",
+      "kind": "brew",
+      "group": "Terminal Utils",
+      "command": "lsd",
+      "prefer": "eza",
+      "dictionary": false,
+      "job": "List directory contents with icons and color.",
+      "card": "cards/lsd.md"
+    },
+    {
+      "name": "mosh",
+      "kind": "brew",
+      "group": "Terminal Utils",
+      "command": "mosh",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Open a roaming SSH session that survives sleep and IP changes.",
+      "card": "cards/mosh.md"
+    },
+    {
+      "name": "python-yq",
+      "kind": "brew",
+      "group": "Terminal Utils",
+      "command": "yq",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Parse YAML, XML, or TOML with a jq-like syntax.",
+      "card": "cards/python-yq.md"
+    },
+    {
+      "name": "socat",
+      "kind": "brew",
+      "group": "Terminal Utils",
+      "command": "socat",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Relay two sockets, files, or commands.",
+      "card": "cards/socat.md"
+    },
+    {
+      "name": "tree",
+      "kind": "brew",
+      "group": "Terminal Utils",
+      "command": "tree",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Print a directory tree.",
+      "card": "cards/tree.md"
+    },
+    {
+      "name": "wget",
+      "kind": "brew",
+      "group": "Terminal Utils",
+      "command": "wget",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Download a file or mirror a site.",
+      "card": "cards/wget.md"
+    },
+    {
+      "name": "tmux",
+      "kind": "brew",
+      "group": "Terminal Layout",
+      "command": "tmux",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Keep a persistent terminal session that can be reattached.",
+      "card": "cards/tmux.md"
+    },
+    {
+      "name": "transmission",
+      "kind": "cask",
+      "group": "Transfer",
+      "command": "open -a Transmission",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Download a torrent with Transmission.",
+      "card": "cards/transmission.md"
+    },
+    {
+      "name": "i2p",
+      "kind": "brew",
+      "group": "Transfer",
+      "command": "i2prouter",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Start the I2P router.",
+      "card": "cards/i2p.md"
+    },
+    {
+      "name": "google-chrome",
+      "kind": "cask",
+      "group": "Browsers",
+      "command": "open -a \"Google Chrome\"",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Open a URL in Google Chrome.",
+      "card": "cards/google-chrome.md"
+    },
+    {
+      "name": "chromedriver",
+      "kind": "cask",
+      "group": "Browsers",
+      "command": "chromedriver",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Drive Chrome from a browser automation script.",
+      "card": "cards/chromedriver.md"
+    },
+    {
+      "name": "firefox@nightly",
+      "kind": "cask",
+      "group": "Browsers",
+      "command": "open -a \"Firefox Nightly\"",
+      "prefer": "firefox",
+      "dictionary": false,
+      "job": "Open a URL in Firefox Nightly.",
+      "card": "cards/firefox-nightly.md"
+    },
+    {
+      "name": "firefox",
+      "kind": "cask",
+      "group": "Browsers",
+      "command": "open -a Firefox",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Open a URL in Firefox.",
+      "card": "cards/firefox.md"
+    },
+    {
+      "name": "safari-technology-preview",
+      "kind": "cask",
+      "group": "Browsers",
+      "command": "open -a \"Safari Technology Preview\"",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Open a URL in Safari Technology Preview.",
+      "card": "cards/safari-technology-preview.md"
+    },
+    {
+      "name": "tor-browser",
+      "kind": "brew",
+      "group": "Browsers",
+      "command": "open -a \"Tor Browser\"",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Open a URL in Tor Browser.",
+      "card": "cards/tor-browser.md"
+    },
+    {
+      "name": "opera",
+      "kind": "cask",
+      "group": "Browsers",
+      "command": "open -a Opera",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Open a URL in Opera.",
+      "card": "cards/opera.md"
+    },
+    {
+      "name": "brave-browser@nightly",
+      "kind": "cask",
+      "group": "Browsers",
+      "command": "open -a \"Brave Browser Nightly\"",
+      "prefer": "google-chrome",
+      "dictionary": false,
+      "job": "Open a URL in Brave Nightly.",
+      "card": "cards/brave-browser-nightly.md"
+    },
+    {
+      "name": "irssi",
+      "kind": "brew",
+      "group": "Chat",
+      "command": "irssi",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Chat on IRC from the terminal.",
+      "card": "cards/irssi.md"
+    },
+    {
+      "name": "zoom",
+      "kind": "cask",
+      "group": "Chat",
+      "command": "open -a \"zoom.us\"",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Open Zoom.",
+      "card": "cards/zoom.md"
+    },
+    {
+      "name": "discord",
+      "kind": "cask",
+      "group": "Chat",
+      "command": "open -a Discord",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Open Discord.",
+      "card": "cards/discord.md"
+    },
+    {
+      "name": "cocoapods",
+      "kind": "brew",
+      "group": "Chat",
+      "command": "pod",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Install iOS dependencies with CocoaPods.",
+      "card": "cards/cocoapods.md"
+    },
+    {
+      "name": "duti",
+      "kind": "brew",
+      "group": "Chat",
+      "command": "duti",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Set the default macOS app for a file type or URL scheme.",
+      "card": "cards/duti.md"
+    },
+    {
+      "name": "ios-deploy",
+      "kind": "brew",
+      "group": "Chat",
+      "command": "ios-deploy",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Install and debug an iOS app on a connected device.",
+      "card": "cards/ios-deploy.md"
+    },
+    {
+      "name": "ideviceinstaller",
+      "kind": "brew",
+      "group": "Chat",
+      "command": "ideviceinstaller",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Install or list apps on a connected iOS device.",
+      "card": "cards/ideviceinstaller.md"
+    },
+    {
+      "name": "docker-compose",
+      "kind": "brew",
+      "group": "Virtualization",
+      "command": "docker-compose",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Start a multi-container app from compose.yaml or docker-compose.yml.",
+      "card": "cards/docker-compose.md"
+    },
+    {
+      "name": "docker-machine",
+      "kind": "brew",
+      "group": "Virtualization",
+      "command": "docker-machine",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Manage legacy docker-machine VMs.",
+      "card": "cards/docker-machine.md"
+    },
+    {
+      "name": "orbstack",
+      "kind": "cask",
+      "group": "Virtualization",
+      "command": "docker",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Run containers and Linux VMs with OrbStack.",
+      "card": "cards/orbstack.md"
+    },
+    {
+      "name": "virtualbox",
+      "kind": "cask",
+      "group": "Virtualization",
+      "command": "open -a VirtualBox",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Run a VirtualBox VM.",
+      "card": "cards/virtualbox.md"
+    },
+    {
+      "name": "minikube",
+      "kind": "brew",
+      "group": "Virtualization",
+      "command": "minikube",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Run a local Kubernetes cluster.",
+      "card": "cards/minikube.md"
+    },
+    {
+      "name": "kubernetes-cli",
+      "kind": "brew",
+      "group": "Virtualization",
+      "command": "kubectl",
+      "prefer": "kubectl",
+      "dictionary": false,
+      "job": "Same kubectl binary as the kubectl formula.",
+      "card": "cards/kubernetes-cli.md"
+    },
+    {
+      "name": "kubectl",
+      "kind": "brew",
+      "group": "Virtualization",
+      "command": "kubectl",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Inspect and change a Kubernetes cluster.",
+      "card": "cards/kubectl.md"
+    },
+    {
+      "name": "k9s",
+      "kind": "brew",
+      "group": "Virtualization",
+      "command": "k9s",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Browse a Kubernetes cluster in a terminal UI.",
+      "card": "cards/k9s.md"
+    },
+    {
+      "name": "argo",
+      "kind": "brew",
+      "group": "Virtualization",
+      "command": "argo",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Submit and inspect Argo Workflows.",
+      "card": "cards/argo.md"
+    },
+    {
+      "name": "avro-tools",
+      "kind": "brew",
+      "group": "Virtualization",
+      "command": "avro-tools",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Read or convert Avro files.",
+      "card": "cards/avro-tools.md"
+    },
+    {
+      "name": "kafka",
+      "kind": "brew",
+      "group": "Virtualization",
+      "command": "kafka-topics",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Inspect Kafka topics and brokers.",
+      "card": "cards/kafka.md"
+    },
+    {
+      "name": "rabbitmq",
+      "kind": "brew",
+      "group": "Virtualization",
+      "command": "rabbitmqctl",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Inspect the local RabbitMQ broker.",
+      "card": "cards/rabbitmq.md"
+    },
+    {
+      "name": "redis",
+      "kind": "brew",
+      "group": "Virtualization",
+      "command": "redis-cli",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Query the local Redis service.",
+      "card": "cards/redis.md"
+    },
+    {
+      "name": "postman",
+      "kind": "cask",
+      "group": "Network",
+      "command": "open -a Postman",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Open Postman to inspect an HTTP API.",
+      "card": "cards/postman.md"
+    },
+    {
+      "name": "ngrok",
+      "kind": "cask",
+      "group": "Network",
+      "command": "ngrok",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Expose a local port through an ngrok tunnel.",
+      "card": "cards/ngrok.md"
+    },
+    {
+      "name": "dnsmasq",
+      "kind": "brew",
+      "group": "Network",
+      "command": "dnsmasq",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Run a local DNS or DHCP helper.",
+      "card": "cards/dnsmasq.md"
+    },
+    {
+      "name": "dnsviz",
+      "kind": "brew",
+      "group": "Network",
+      "command": "dnsviz",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Analyze DNSSEC and DNS delegation.",
+      "card": "cards/dnsviz.md"
+    },
+    {
+      "name": "doggo",
+      "kind": "brew",
+      "group": "Network",
+      "command": "doggo",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Look up DNS records from the shell.",
+      "card": "cards/doggo.md"
+    },
+    {
+      "name": "ettercap",
+      "kind": "brew",
+      "group": "Network",
+      "command": "ettercap",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Run Ettercap for network MITM analysis.",
+      "card": "cards/ettercap.md"
+    },
+    {
+      "name": "ncdu",
+      "kind": "brew",
+      "group": "Network",
+      "command": "ncdu",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Find what is using disk space.",
+      "card": "cards/ncdu.md"
+    },
+    {
+      "name": "nmap",
+      "kind": "brew",
+      "group": "Network",
+      "command": "nmap",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Scan hosts and ports on a network the user controls.",
+      "card": "cards/nmap.md"
+    },
+    {
+      "name": "nzbvortex",
+      "kind": "brew",
+      "group": "Network",
+      "command": "open -a \"NZBVortex 3\"",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Download NZB files with NZBVortex.",
+      "card": "cards/nzbvortex.md"
+    },
+    {
+      "name": "wireshark-app",
+      "kind": "cask",
+      "group": "Network",
+      "command": "wireshark",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Capture or read packets with Wireshark.",
+      "card": "cards/wireshark-app.md"
+    },
+    {
+      "name": "tailscale",
+      "kind": "brew",
+      "group": "Network",
+      "command": "tailscale",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Inspect or use the Tailscale network.",
+      "card": "cards/tailscale.md"
+    },
+    {
+      "name": "oath-toolkit",
+      "kind": "brew",
+      "group": "auth",
+      "command": "oathtool",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Generate or check OATH OTP codes.",
+      "card": "cards/oath-toolkit.md"
+    },
+    {
+      "name": "pinentry-mac",
+      "kind": "brew",
+      "group": "auth",
+      "command": "pinentry-mac",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Prompt for a GPG passphrase in a macOS dialog.",
+      "card": "cards/pinentry-mac.md"
+    },
+    {
+      "name": "gpg-suite",
+      "kind": "cask",
+      "group": "auth",
+      "command": "gpg",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Manage GPG keys in GPG Keychain.",
+      "card": "cards/gpg-suite.md"
+    },
+    {
+      "name": "git-secret",
+      "kind": "brew",
+      "group": "auth",
+      "command": "git-secret",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Encrypt files in a Git repo with git-secret.",
+      "card": "cards/git-secret.md"
+    },
+    {
+      "name": "openvpn-connect",
+      "kind": "cask",
+      "group": "auth",
+      "command": "open -a \"OpenVPN Connect\"",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Connect an OpenVPN profile with OpenVPN Connect.",
+      "card": "cards/openvpn-connect.md"
+    },
+    {
+      "name": "gnupg",
+      "kind": "brew",
+      "group": "auth",
+      "command": "gpg",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Encrypt, sign, and inspect OpenPGP keys.",
+      "card": "cards/gnupg.md"
+    },
+    {
+      "name": "reattach-to-user-namespace",
+      "kind": "brew",
+      "group": "Git",
+      "command": "reattach-to-user-namespace",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Reach the macOS pasteboard from a tmux session.",
+      "card": "cards/reattach-to-user-namespace.md"
+    },
+    {
+      "name": "hub",
+      "kind": "brew",
+      "group": "Git",
+      "command": "hub",
+      "prefer": "gh",
+      "dictionary": false,
+      "job": "Older GitHub CLI that wraps git.",
+      "card": "cards/hub.md"
+    },
+    {
+      "name": "git-lfs",
+      "kind": "brew",
+      "group": "Git",
+      "command": "git-lfs",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Fetch and store Git LFS objects.",
+      "card": "cards/git-lfs.md"
+    },
+    {
+      "name": "legit",
+      "kind": "brew",
+      "group": "Git",
+      "command": "legit",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Run a small set of Git workflow commands.",
+      "card": "cards/legit.md"
+    },
+    {
+      "name": "git-delta",
+      "kind": "brew",
+      "group": "Git",
+      "command": "delta",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Render a Git diff with syntax highlighting.",
+      "card": "cards/git-delta.md"
+    },
+    {
+      "name": "aspell",
+      "kind": "brew",
+      "group": "Text and search",
+      "command": "aspell",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Spell-check text.",
+      "card": "cards/aspell.md"
+    },
+    {
+      "name": "pcre2",
+      "kind": "brew",
+      "group": "Text and search",
+      "command": "pcre2grep",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Search files with PCRE2 regular expressions.",
+      "card": "cards/pcre2.md"
+    },
+    {
+      "name": "poppler",
+      "kind": "brew",
+      "group": "Documents and images",
+      "command": "pdftotext",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Extract text or metadata from a PDF.",
+      "card": "cards/poppler.md"
+    },
+    {
+      "name": "potrace",
+      "kind": "brew",
+      "group": "Documents and images",
+      "command": "potrace",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Trace a bitmap into a vector outline.",
+      "card": "cards/potrace.md"
+    },
+    {
+      "name": "aview",
+      "kind": "brew",
+      "group": "Documents and images",
+      "command": "aview",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Show an image as ASCII art in the terminal.",
+      "card": "cards/aview.md"
+    },
+    {
+      "name": "colordiff",
+      "kind": "brew",
+      "group": "Text and search",
+      "command": "colordiff",
+      "prefer": "git-delta",
+      "dictionary": false,
+      "job": "Color a unified diff.",
+      "card": "cards/colordiff.md"
+    },
+    {
+      "name": "diff-so-fancy",
+      "kind": "brew",
+      "group": "Git",
+      "command": "diff-so-fancy",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Render a diff with friendlier hunks.",
+      "card": "cards/diff-so-fancy.md"
+    },
+    {
+      "name": "cscope",
+      "kind": "brew",
+      "group": "Text and search",
+      "command": "cscope",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Find C symbols, callers, and includes.",
+      "card": "cards/cscope.md"
+    },
+    {
+      "name": "p7zip",
+      "kind": "brew",
+      "group": "Archives",
+      "command": "7z",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Create or extract 7z and other archives.",
+      "card": "cards/p7zip.md"
+    },
+    {
+      "name": "ctags",
+      "kind": "brew",
+      "group": "Text and search",
+      "command": "ctags",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Build a symbol index for a codebase.",
+      "card": "cards/ctags.md"
+    },
+    {
+      "name": "the_silver_searcher",
+      "kind": "brew",
+      "group": "Text and search",
+      "command": "ag",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Search code quickly while respecting ignore files.",
+      "card": "cards/the_silver_searcher.md"
+    },
+    {
+      "name": "ack",
+      "kind": "brew",
+      "group": "Text and search",
+      "command": "ack",
+      "prefer": "the_silver_searcher",
+      "dictionary": false,
+      "job": "Search code with ack.",
+      "card": "cards/ack.md"
+    },
+    {
+      "name": "gawk",
+      "kind": "brew",
+      "group": "Text and search",
+      "command": "gawk",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Run GNU awk for text processing.",
+      "card": "cards/gawk.md"
+    },
+    {
+      "name": "awk",
+      "kind": "brew",
+      "group": "Text and search",
+      "command": "awk",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Run awk for field-oriented text processing.",
+      "card": "cards/awk.md"
+    },
+    {
+      "name": "parallel",
+      "kind": "brew",
+      "group": "Text and search",
+      "command": "parallel",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Run a command over many inputs in parallel.",
+      "card": "cards/parallel.md"
+    },
+    {
+      "name": "progress",
+      "kind": "brew",
+      "group": "Terminal Utils",
+      "command": "progress",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Show progress of a running coreutils copy or similar command.",
+      "card": "cards/progress.md"
+    },
+    {
+      "name": "markdown",
+      "kind": "brew",
+      "group": "Documents and images",
+      "command": "markdown",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Convert Markdown to HTML.",
+      "card": "cards/markdown.md"
+    },
+    {
+      "name": "automake",
+      "kind": "brew",
+      "group": "Build",
+      "command": "automake",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Generate Makefile.in files from Makefile.am.",
+      "card": "cards/automake.md"
+    },
+    {
+      "name": "cmake",
+      "kind": "brew",
+      "group": "Build",
+      "command": "cmake",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Configure and build a CMake project.",
+      "card": "cards/cmake.md"
+    },
+    {
+      "name": "gradle",
+      "kind": "brew",
+      "group": "Build",
+      "command": "gradle",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Build a Gradle project.",
+      "card": "cards/gradle.md"
+    },
+    {
+      "name": "maven",
+      "kind": "brew",
+      "group": "Build",
+      "command": "mvn",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Build a Maven project.",
+      "card": "cards/maven.md"
+    },
+    {
+      "name": "stow",
+      "kind": "brew",
+      "group": "Machine setup",
+      "command": "stow",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Symlink a package tree into a target directory.",
+      "card": "cards/stow.md"
+    },
+    {
+      "name": "llvm",
+      "kind": "brew",
+      "group": "Build",
+      "command": "$(brew --prefix llvm)/bin/clang",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Compile with the Homebrew LLVM toolchain.",
+      "card": "cards/llvm.md"
+    },
+    {
+      "name": "xz",
+      "kind": "brew",
+      "group": "Archives",
+      "command": "xz",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Compress or decompress xz files.",
+      "card": "cards/xz.md"
+    },
+    {
+      "name": "r-app",
+      "kind": "cask",
+      "group": "Language runtimes",
+      "command": "open -a R",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Run R from the R.app GUI or its R binary.",
+      "card": "cards/r-app.md"
+    },
+    {
+      "name": "racket",
+      "kind": "cask",
+      "group": "Language runtimes",
+      "command": "open -a \"Racket v9.3\"",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Run Racket.",
+      "card": "cards/racket.md"
+    },
+    {
+      "name": "protege",
+      "kind": "cask",
+      "group": "Language runtimes",
+      "command": "open -a Prot\u00e9g\u00e9",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Edit an ontology in Protege.",
+      "card": "cards/protege.md"
+    },
+    {
+      "name": "blender",
+      "kind": "cask",
+      "group": "Graphics",
+      "command": "blender",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Open or script Blender.",
+      "card": "cards/blender.md"
+    },
+    {
+      "name": "graphviz",
+      "kind": "brew",
+      "group": "Graphics",
+      "command": "dot",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Render a Graphviz graph to SVG, PNG, or PDF.",
+      "card": "cards/graphviz.md"
+    },
+    {
+      "name": "plantuml",
+      "kind": "brew",
+      "group": "Graphics",
+      "command": "plantuml",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Render a PlantUML diagram.",
+      "card": "cards/plantuml.md"
+    },
+    {
+      "name": "inkscape",
+      "kind": "cask",
+      "group": "Graphics",
+      "command": "inkscape",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Edit or export an SVG with Inkscape.",
+      "card": "cards/inkscape.md"
+    },
+    {
+      "name": "gimp",
+      "kind": "cask",
+      "group": "Graphics",
+      "command": "gimp",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Edit a raster image in GIMP.",
+      "card": "cards/gimp.md"
+    },
+    {
+      "name": "sketch",
+      "kind": "cask",
+      "group": "Graphics",
+      "command": "open -a Sketch",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Open a Sketch design file.",
+      "card": "cards/sketch.md"
+    },
+    {
+      "name": "drawio",
+      "kind": "cask",
+      "group": "Graphics",
+      "command": "open -a \"draw.io\"",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Open or export a draw.io diagram.",
+      "card": "cards/drawio.md"
+    },
+    {
+      "name": "tesseract",
+      "kind": "brew",
+      "group": "Documents and images",
+      "command": "tesseract",
+      "prefer": null,
+      "dictionary": false,
+      "job": "OCR an image or scanned page.",
+      "card": "cards/tesseract.md"
+    },
+    {
+      "name": "imagemagick",
+      "kind": "brew",
+      "group": "Documents and images",
+      "command": "magick",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Convert, resize, or inspect images.",
+      "card": "cards/imagemagick.md"
+    },
+    {
+      "name": "djvu2pdf",
+      "kind": "brew",
+      "group": "Documents and images",
+      "command": "djvu2pdf",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Convert a DjVu file to PDF.",
+      "card": "cards/djvu2pdf.md"
+    },
+    {
+      "name": "djvulibre",
+      "kind": "brew",
+      "group": "Documents and images",
+      "command": "ddjvu",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Read or convert DjVu documents.",
+      "card": "cards/djvulibre.md"
+    },
+    {
+      "name": "pdf-diff",
+      "kind": "brew",
+      "group": "Documents and images",
+      "command": "pdf-diff",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Compare two PDFs visually or by content.",
+      "card": "cards/pdf-diff.md"
+    },
+    {
+      "name": "d2",
+      "kind": "brew",
+      "group": "Graphics",
+      "command": "d2",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Render a d2 diagram.",
+      "card": "cards/d2.md"
+    },
+    {
+      "name": "vlc",
+      "kind": "cask",
+      "group": "Media",
+      "command": "vlc",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Play or transcode media with VLC.",
+      "card": "cards/vlc.md"
+    },
+    {
+      "name": "ffmpeg",
+      "kind": "brew",
+      "group": "Media",
+      "command": "ffmpeg",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Convert, trim, or inspect audio and video.",
+      "card": "cards/ffmpeg.md"
+    },
+    {
+      "name": "yt-dlp",
+      "kind": "brew",
+      "group": "Media",
+      "command": "yt-dlp",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Download audio or video from a URL.",
+      "card": "cards/yt-dlp.md"
+    },
+    {
+      "name": "gallery-dl",
+      "kind": "brew",
+      "group": "Media",
+      "command": "gallery-dl",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Download image galleries from a URL.",
+      "card": "cards/gallery-dl.md"
+    },
+    {
+      "name": "libimobiledevice",
+      "kind": "brew",
+      "group": "iOS devices",
+      "command": "idevice_id",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Talk to a connected iOS device: list devices, read info, take screenshots.",
+      "card": "cards/libimobiledevice.md"
+    },
+    {
+      "name": "libxml2",
+      "kind": "brew",
+      "group": "Documents and images",
+      "command": "xmllint",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Validate or query XML with xmllint.",
+      "card": "cards/libxml2.md"
+    },
+    {
+      "name": "tidy-html5",
+      "kind": "brew",
+      "group": "Documents and images",
+      "command": "tidy",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Clean and pretty-print HTML.",
+      "card": "cards/tidy-html5.md"
+    },
+    {
+      "name": "libheif",
+      "kind": "brew",
+      "group": "Documents and images",
+      "command": "heif-convert",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Convert HEIF or HEIC images.",
+      "card": "cards/libheif.md"
+    },
+    {
+      "name": "mactex",
+      "kind": "cask",
+      "group": "Documents and images",
+      "command": "pdflatex",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Compile TeX documents with MacTeX.",
+      "card": "cards/mactex.md"
+    },
+    {
+      "name": "latexit",
+      "kind": "cask",
+      "group": "Documents and images",
+      "command": "open -a LaTeXiT",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Render a LaTeX equation with LaTeXiT.",
+      "card": "cards/latexit.md"
+    },
+    {
+      "name": "macdown",
+      "kind": "cask",
+      "group": "Documents and images",
+      "command": "open -a MacDown",
+      "prefer": null,
+      "dictionary": false,
+      "job": "Preview Markdown in MacDown.",
+      "card": "cards/macdown.md"
+    }
+  ]
+}
