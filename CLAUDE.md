@@ -24,7 +24,7 @@ XDG-native configs tracked in the repo:
 
 ### Homebrew packages
 
-`Brewfile` is the manifest for `brew bundle`. It is in the skiplist so it is not symlinked. Run `brew bundle --file=~/.dotfiles/Brewfile` to install everything. The `brewdump` shell function (in `functions_osx.sh`) exports current brew state to `Brewfile_new` for comparison.
+`Brewfile` is the manifest for `brew bundle`. It is in the skiplist so it is not symlinked. Run `brew bundle --file=~/.dotfiles/Brewfile` to install everything. To refresh the Brewfile from the current install, run `"$HOME/.dotfiles/bin/brewfile-update"` and follow `agents/skills/brewfile-update/SKILL.md`.
 
 `mac/homebrew.md` is the dictionary. Record a package there only when one is named, whether it is already installed or curated for a later job. Write each entry by hand. The file header says how to route a job through a group to the entries. Each entry says why the package was added, what to use it for, and how to use the features that matter.
 
@@ -61,7 +61,8 @@ XDG-native configs tracked in the repo:
     karabiner/        # Karabiner-Elements config
 
   # Directories (NOT symlinked -- in DOTFILE_SKIPLIST)
-  bin/                # Utility scripts added to PATH
+  agents/             # Repo agent skills
+  bin/                # Utility scripts, including brewfile-update
   hooks/              # Git hooks installed into .git/hooks/
   utils/              # Git submodules and standalone utilities
   mac/                # macOS-specific configs and scripts

@@ -4,6 +4,7 @@ require 'rake'
 DOTFILE_SKIPLIST = %w[
   Brewfile
   Rakefile
+  agents
   mac
   bin
   home
