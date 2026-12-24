@@ -109,11 +109,134 @@ def keg_bins(keg: str) -> list[Path]:
         if root.exists():
             for match in sorted(root.glob(f"{keg}@*")):
                 bins.extend([match / "bin", match / "sbin"])
-    return bins
+    seen: set[Path] = set()
+    unique: list[Path] = []
+    for directory in bins:
+        resolved = directory
+        if resolved in seen:
+            continue
+        seen.add(resolved)
+        unique.append(directory)
+    return unique
 
 
 def is_executable(path: Path) -> bool:
     return path.is_file() and os.access(path, os.X_OK)
+
+
+def is_config_helper(command: str) -> bool:
+    base = Path(command).name
+    return base.endswith("-config") or base.endswith("_config") or base == "pkg-config"
+
+
+def is_sourced_only(name: str) -> bool:
+    return (
+        "completion" in name
+        or name.endswith("-completions")
+        or name in {"bash-git-prompt", "zsh-git-prompt", "nvm"}
+    )
+
+
+def prefix_bins() -> list[Path]:
+    dirs = [
+        HOMEBREW / "bin",
+        HOMEBREW / "sbin",
+        Path("/usr/local/bin"),
+        Path("/usr/local/sbin"),
+        Path.home() / ".local" / "bin",
+        Path.home() / ".cargo" / "bin",
+    ]
+    brew = shutil.which("brew")
+    if brew:
+        try:
+            prefix = Path(
+                subprocess.check_output(
+                    ["brew", "--prefix"],
+                    text=True,
+                    stderr=subprocess.DEVNULL,
+                ).strip()
+            )
+            dirs.extend([prefix / "bin", prefix / "sbin"])
+        except (subprocess.CalledProcessError, FileNotFoundError):
+            pass
+    seen: set[Path] = set()
+    unique: list[Path] = []
+    for directory in dirs:
+        if directory in seen:
+            continue
+        seen.add(directory)
+        unique.append(directory)
+    return unique
+
+
+def keg_executables(keg: str) -> list[str]:
+    names: list[str] = []
+    seen: set[str] = set()
+    for directory in keg_bins(keg):
+        if not directory.exists():
+            continue
+        for candidate in sorted(directory.iterdir()):
+            if not is_executable(candidate) or candidate.name in seen:
+                continue
+            seen.add(candidate.name)
+            names.append(candidate.name)
+    return names
+
+
+def usable_executables(keg: str) -> list[str]:
+    return [name for name in keg_executables(keg) if not is_config_helper(name)]
+
+
+def candidate_commands(name: str) -> list[str]:
+    candidates = [name]
+    if "@" in name:
+        base, version = name.split("@", 1)
+        candidates.append(base + version)
+        candidates.append(base)
+    seen: set[str] = set()
+    unique: list[str] = []
+    for item in candidates:
+        if item and item not in seen:
+            seen.add(item)
+            unique.append(item)
+    return unique
+
+
+def discover_command(name: str, spec: dict) -> str | None:
+    keg = spec.get("keg") or name
+    keg_dirs = keg_bins(keg)
+    extra_dirs = prefix_bins()
+    for item in spec.get("extra_paths", []):
+        extra_dirs.append(Path(os.path.expandvars(item)))
+
+    def in_dirs(command: str, directories: list[Path]) -> bool:
+        return any(is_executable(directory / command) for directory in directories)
+
+    usable = usable_executables(keg)
+    for command in candidate_commands(name):
+        if is_config_helper(command):
+            continue
+        if command in usable or in_dirs(command, keg_dirs):
+            return command
+
+    if name in usable:
+        return name
+    prefixed = [
+        item
+        for item in usable
+        if item.startswith(name + "-") or item.startswith(name + "@")
+    ]
+    if prefixed:
+        return sorted(prefixed, key=lambda item: (len(item), item))[0]
+    if len(usable) == 1:
+        return usable[0]
+
+    for command in candidate_commands(name):
+        if is_config_helper(command):
+            continue
+        if shutil.which(command) or in_dirs(command, extra_dirs):
+            return command
+    return None
 
 
 def find_command(spec: dict) -> tuple[str, Path] | None:
@@ -150,15 +273,8 @@ def find_command(spec: dict) -> tuple[str, Path] | None:
     elif keg_hit:
         chosen = keg_hit
     else:
-        extras = [
-            HOMEBREW / "bin",
-            HOMEBREW / "sbin",
-            Path("/usr/local/bin"),
-            Path.home() / ".local" / "bin",
-            Path.home() / ".cargo" / "bin",
-        ]
         chosen = None
-        for directory in extras:
+        for directory in prefix_bins():
             candidate = directory / command
             if is_executable(candidate):
                 chosen = candidate
@@ -219,6 +335,21 @@ def find_app(app_name: str | None, package: str | None = None) -> Path | None:
                 for candidate in caskroom.glob(f"*/{app_name}"):
                     if candidate.exists():
                         return candidate
+        token = fold(package.replace("-", " "))
+        token_stem = token[:-4] if token.endswith(".app") else token
+        compact = token_stem.replace(" ", "")
+        for root in app_roots():
+            if not root.exists():
+                continue
+            for candidate in root.iterdir():
+                stem = fold(candidate.name)
+                if stem.endswith(".app"):
+                    stem = stem[:-4]
+                compact_stem = stem.replace(" ", "")
+                if stem == token_stem or compact_stem == compact:
+                    return candidate
+                if compact and compact_stem.startswith(compact):
+                    return candidate
     return None
 
 
@@ -324,7 +455,7 @@ def generate() -> int:
         name = entry["name"]
         if entry["kind"] in skip_kinds:
             continue
-        if name in skip_packages or name.startswith("font-"):
+        if name in skip_packages or name.startswith("font-") or is_sourced_only(name):
             continue
         if entry["heading"] in skip_headings:
             continue
@@ -334,10 +465,23 @@ def generate() -> int:
         if not group:
             continue
         spec = dict(commands.get(name, {}))
+        if entry["kind"] == "brew" and "keg" not in spec:
+            spec["keg"] = name
         if "command" not in spec and "app" not in spec:
-            spec["command"] = name
-        found = find_command(spec)
+            discovered = discover_command(name, spec) if entry["kind"] == "brew" else None
+            if discovered:
+                spec["command"] = discovered
+            elif entry["kind"] == "brew":
+                spec["command"] = name
+        found = find_command(spec) if spec.get("command") else None
+        if not found and entry["kind"] == "brew":
+            discovered = discover_command(name, spec)
+            if discovered and discovered != spec.get("command"):
+                spec["command"] = discovered
+                found = find_command(spec)
         app = find_app(spec.get("app"), name if entry["kind"] == "cask" else None)
+        if found and is_config_helper(found[0]) and not app:
+            found = None
         if not found and not app:
             continue
         if found:

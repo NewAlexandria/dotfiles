@@ -1,11 +1,11 @@
-# miniconda
+# anaconda
 
 Group: Language runtimes
 Command: `/opt/homebrew/anaconda3/bin/conda`
 
 ## Job
 
-Use the Miniconda Python distribution.
+Use the Anaconda Python distribution.
 
 ## When to use
 
@@ -18,7 +18,7 @@ Use the Miniconda Python distribution.
 
 ## Related tools
 
-Read in this order: `miniconda`, then `asdf`, then `jupyterlab`.
+Read in this order: `anaconda`, then `asdf`, then `jupyterlab`.
 
 ## Live help
 

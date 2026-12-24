@@ -88,7 +88,7 @@ Agents look up tools with progressive disclosure: match a job, inspect one card,
 "$HOME/.dotfiles/bin/toolchain" generate
 ```
 
-`generate` reads the Brewfile, keeps real section headings, rehomes `## ??` packages by job, and writes `mac/toolchain/catalog/`. A tool is included only when its command or app is present. VS Code extensions, fonts, taps, Mac App Store apps, and libraries with no command stay out.
+`generate` reads the Brewfile, keeps real section headings, rehomes `## ??` packages by job, and writes `mac/toolchain/catalog/`. Include an installed formula or cask when an agent can run a command or launch an app. Fonts, taps, Mac App Store apps, VS Code extensions, sourced-only completions, and libraries with no command or only `*-config` helpers stay out. A tool is included only when its command or app is present. Casks whose apps remain in `/Applications` still count, even without a current Homebrew receipt.
 
 The protocol is `mac/toolchain/PROTOCOL.md`. The card template is `mac/toolchain/TEMPLATE.md`. Short agent pointers live in `mac/toolchain/POINTER.md`, with copies installed at:
 

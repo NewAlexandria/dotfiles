@@ -7,6 +7,8 @@ description: Look up this machine's agent-usable Homebrew tools with progressive
 
 This machine has a teacher catalog of installed Brewfile tools. Do not load the whole catalog into context.
 
+The catalog includes an installed formula or cask when an agent can run a command or launch an app. Fonts, taps, Mac App Store apps, VS Code extensions, sourced-only completions, and libraries with no command or only `*-config` helpers stay out. A Brewfile line is not enough: the command or app must be present. Casks whose apps remain in `/Applications` still count.
+
 ## Lookup
 
 `bin/` is not on PATH by default. Call the CLI by absolute path:

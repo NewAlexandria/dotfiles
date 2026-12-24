@@ -1,4 +1,4 @@
-# svn
+# subversion
 
 Group: Git
 Command: `svn`
@@ -19,7 +19,7 @@ Work with a Subversion checkout.
 
 ## Related tools
 
-Read in this order: `svn`, then `gh`.
+Read in this order: `subversion`, then `gh`.
 
 ## Live help
 

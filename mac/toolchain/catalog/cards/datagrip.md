@@ -18,7 +18,7 @@ Open a database in DataGrip.
 
 ## Related tools
 
-Read in this order: `datagrip`, then `postgresql`, then `mysql`, then `sqlite`.
+Read in this order: `datagrip`, then `postgresql@16`, then `mysql`, then `sqlite`.
 
 ## Live help
 

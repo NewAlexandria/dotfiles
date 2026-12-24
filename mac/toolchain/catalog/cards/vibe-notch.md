@@ -1,15 +1,15 @@
-# claude-island
+# vibe-notch
 
 Group: Agents
-Command: `open -a Claude`
+Command: `open -a "Vibe Notch"`
 
 ## Job
 
-Claude Island companion UI.
+Vibe Notch companion UI.
 
 ## When to use
 
-- Reach for it only when the user asks for Claude Island.
+- Reach for it only when the user asks for Vibe Notch.
 - Prefer `claude-code` when both are installed and the job is the same.
 - Prefer claude-code for agent work.
 
@@ -19,8 +19,8 @@ Claude Island companion UI.
 
 ## Related tools
 
-Read in this order: `claude-code`, then `claude-island`.
+Read in this order: `claude-code`, then `vibe-notch`.
 
 ## Live help
 
-`open -a Claude`
+`open -a 'Vibe Notch'`

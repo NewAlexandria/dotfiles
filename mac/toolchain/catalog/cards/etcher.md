@@ -1,4 +1,4 @@
-# balenaetcher
+# etcher
 
 Group: hardware
 Command: `open -a Etcher`
@@ -18,7 +18,7 @@ Write a disk image to a USB drive with Etcher.
 
 ## Related tools
 
-Read in this order: `balenaetcher`.
+Read in this order: `etcher`.
 
 ## Live help
 

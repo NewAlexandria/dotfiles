@@ -41,6 +41,12 @@ When a generated card names a dictionary entry, read that entry and follow it. T
 
 ## What the catalog covers
 
-Formulae and casks an agent can run or launch, and that are installed on this machine. VS Code extensions, fonts, taps, Mac App Store apps, and libraries with no command stay out.
+Include an installed Brewfile formula or cask when an agent can run a command or launch an app. That includes tools such as `brogue`, `figlet`, and `starship`.
 
-A Brewfile line is not proof the tool is installed. The catalog includes a tool only after the generator finds its command or app.
+Keep these out:
+
+- fonts, taps, Mac App Store apps, and VS Code extensions
+- sourced-only completions such as `bash-completion` and `ruby-completion`
+- libraries that expose no command, or only `*-config` helpers
+
+A Brewfile line is not proof the tool is installed. The catalog includes a tool only after the generator finds its command or app. Casks whose apps remain in `/Applications` still count, even without a current Homebrew receipt.

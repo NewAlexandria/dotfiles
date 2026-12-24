@@ -1,7 +1,7 @@
-# postgresql
+# postgresql@15
 
 Group: database
-Command: `/opt/homebrew/opt/postgresql/bin/psql`
+Command: `$(brew --prefix postgresql@15)/bin/psql`
 
 ## Job
 
@@ -19,7 +19,7 @@ Query PostgreSQL with psql.
 
 ## Related tools
 
-Read in this order: `postgresql`, then `datagrip`.
+Read in this order: `postgresql@15`, then `datagrip`.
 
 ## Live help
 

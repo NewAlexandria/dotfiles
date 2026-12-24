@@ -19,7 +19,7 @@ Open or run Jupyter notebooks.
 
 ## Related tools
 
-Read in this order: `jupyterlab`, then `miniconda`.
+Read in this order: `jupyterlab`, then `anaconda`.
 
 ## Live help
 

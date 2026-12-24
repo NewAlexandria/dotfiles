@@ -1,6 +1,6 @@
 # Toolchain card template
 
-The generator fills one card per installed, agent-usable package. Keep the card short. Teach the job. Leave flags to live help.
+The generator fills one card per installed Brewfile formula or cask when an agent can run a command or launch an app. Keep the card short. Teach the job. Leave flags to live help.
 
 ## Grouping rules
 
@@ -10,8 +10,11 @@ The generator fills one card per installed, agent-usable package. Keep the card 
 - Keep a toolchain together even when the Brewfile splits it, for example `ffmpeg` with `yt-dlp`.
 - Prefer the most capable installed tool for a job, and say so on the card.
 - If [`mac/homebrew.md`](../homebrew.md) already has a named entry, the generated card points at that entry and does not rewrite it.
-- Drop a package from the catalog when there is nothing an agent can do with it.
-- Drop a package when its command or app is not installed.
+- Include a package when an agent can run its command or launch its app, including tools such as `brogue`, `figlet`, and `starship`.
+- Drop fonts, taps, Mac App Store apps, and VS Code extensions.
+- Drop sourced-only completions such as `bash-completion` and `ruby-completion`.
+- Drop libraries that expose no command, or only `*-config` helpers.
+- Drop a package when its command or app is not installed. Casks whose apps remain in `/Applications` still count, even without a current Homebrew receipt.
 
 Real headings in the current Brewfile include `hardware`, `database`, `Terminal Utils`, `Terminal Layout`, `Transfer`, `Browsers`, `Chat`, `Virtualization`, `Network`, `auth`, and `Git`. Fonts and VS Code blocks are not agent groups.
 
@@ -62,4 +65,5 @@ Omit Prefer lines when no stronger installed tool exists.
 - install commands
 - full flag lists
 - VS Code extension notes
+- sourced-only completion notes
 - library sonames
