@@ -28,6 +28,8 @@ XDG-native configs tracked in the repo:
 
 `mac/homebrew.md` is the dictionary. Record a package there only when one is named, whether it is already installed or curated for a later job. Write each entry by hand. The file header says how to route a job through a group to the entries. Each entry says why the package was added, what to use it for, and how to use the features that matter.
 
+`mac/toolchain/` is the generated agent catalog of installed, agent-usable Brewfile tools. It is a machine summary, not a rewrite of the dictionary. Named dictionary entries win on overlap. Do not load the catalog into always-on context.
+
 ## Repo structure
 
 ```
@@ -67,6 +69,7 @@ XDG-native configs tracked in the repo:
   utils/              # Git submodules and standalone utilities
   mac/                # macOS-specific configs and scripts
     homebrew.md       # dictionary of named Homebrew packages
+    toolchain/        # generated agent catalog, protocol, and lookup maps
     velja/            # Velja URL-routing prefs (imported via `defaults`)
     launchctl/        # LaunchAgent plists
     Saved Searches/   # Finder saved searches
@@ -74,6 +77,31 @@ XDG-native configs tracked in the repo:
   lib/                # Vendored libs (git-completion, osx-shell-battery)
   zsh/                # ZSH plugins and themes (submodules: fzf-tab, powerlevel10k)
 ```
+
+## Agent toolchain catalog
+
+Agents look up tools with progressive disclosure: match a job, inspect one card, then read live help.
+
+```sh
+"$HOME/.dotfiles/bin/toolchain" groups
+"$HOME/.dotfiles/bin/toolchain" search <job>
+"$HOME/.dotfiles/bin/toolchain" show <name>
+"$HOME/.dotfiles/bin/toolchain" generate
+```
+
+`generate` reads the Brewfile, keeps real section headings, rehomes `## ??` packages by job, and writes `mac/toolchain/catalog/`. Include an installed formula or cask when an agent can run a command or launch an app. Fonts, taps, Mac App Store apps, VS Code extensions, sourced-only completions, and libraries with no command or only `*-config` helpers stay out. A tool is included only when its command or app is present. Casks whose apps remain in `/Applications` still count, even without a current Homebrew receipt.
+
+The protocol is `mac/toolchain/PROTOCOL.md`. The card template is `mac/toolchain/TEMPLATE.md`. Short agent pointers live in `mac/toolchain/POINTER.md`, with copies installed at:
+
+- Claude Code: `~/.claude/CLAUDE.md`
+- Codex: `~/.codex/AGENTS.md`
+- Gemini CLI: `~/.gemini/GEMINI.md`
+- Grok Build: `~/.grok/rules/toolchain-catalog.md`
+- Cursor: `~/.cursor/rules/toolchain-catalog.mdc` and `~/.cursor/skills/toolchain-catalog/`
+- Copilot CLI: `~/.copilot/copilot-instructions.md`
+- Shared skill: `~/.agents/skills/toolchain-catalog/` and `~/.claude/skills/toolchain-catalog/`
+
+`bin/` is not on PATH by default. Pointers call `"$HOME/.dotfiles/bin/toolchain"`.
 
 ## How the shell finds this repo
 

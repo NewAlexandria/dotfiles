@@ -1,0 +1,645 @@
+#!/usr/bin/env python3
+"""Lookup and generate the machine toolchain catalog."""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import unicodedata
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+TOOLCHAIN = REPO / "mac" / "toolchain"
+CATALOG = TOOLCHAIN / "catalog"
+CARDS = CATALOG / "cards"
+BREWFILE = REPO / "Brewfile"
+DICTIONARY = REPO / "mac" / "homebrew.md"
+HOMEBREW = Path("/opt/homebrew")
+
+ENTRY_RE = re.compile(r'^(?P<kind>brew|cask|mas|tap|vscode)\s+"(?P<name>[^"]+)"')
+HEADING_RE = re.compile(r"^##\s+(?P<title>.+?)\s*$")
+DICT_ENTRY_RE = re.compile(r"^###\s+(?P<name>\S+)\s*$")
+
+_PREFIX_CACHE: dict[str, Path | None] = {}
+
+
+def load_json(name: str) -> dict:
+    return json.loads((TOOLCHAIN / name).read_text())
+
+
+def package_token(name: str) -> str:
+    return name.split("/")[-1]
+
+
+def card_filename(name: str) -> str:
+    return name.replace("/", "-").replace("@", "-") + ".md"
+
+
+def fold(text: str) -> str:
+    decomposed = unicodedata.normalize("NFKD", text)
+    return "".join(ch for ch in decomposed if not unicodedata.combining(ch)).lower()
+
+
+def dictionary_names() -> set[str]:
+    names: set[str] = set()
+    if not DICTIONARY.exists():
+        return names
+    for line in DICTIONARY.read_text().splitlines():
+        match = DICT_ENTRY_RE.match(line)
+        if match:
+            names.add(match.group("name"))
+    return names
+
+
+def parse_brewfile() -> list[dict]:
+    heading = ""
+    entries: list[dict] = []
+    for raw in BREWFILE.read_text().splitlines():
+        line = raw.strip()
+        heading_match = HEADING_RE.match(line)
+        if heading_match:
+            heading = heading_match.group("title").strip()
+            continue
+        if not line or line.startswith("#"):
+            continue
+        match = ENTRY_RE.match(line)
+        if not match:
+            continue
+        entries.append(
+            {
+                "kind": match.group("kind"),
+                "name": package_token(match.group("name")),
+                "heading": heading,
+            }
+        )
+    return entries
+
+
+def brew_prefix(formula: str) -> Path | None:
+    if formula in _PREFIX_CACHE:
+        return _PREFIX_CACHE[formula]
+    prefix = None
+    try:
+        out = subprocess.check_output(
+            ["brew", "--prefix", formula],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+        if out:
+            prefix = Path(out)
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        prefix = None
+    _PREFIX_CACHE[formula] = prefix
+    return prefix
+
+
+def keg_bins(keg: str) -> list[Path]:
+    bins: list[Path] = []
+    prefix = brew_prefix(keg)
+    if prefix:
+        bins.extend([prefix / "bin", prefix / "sbin"])
+    for root in (HOMEBREW / "opt", Path("/usr/local/opt")):
+        exact = root / keg
+        if exact.exists():
+            bins.extend([exact / "bin", exact / "sbin"])
+        if root.exists():
+            for match in sorted(root.glob(f"{keg}@*")):
+                bins.extend([match / "bin", match / "sbin"])
+    seen: set[Path] = set()
+    unique: list[Path] = []
+    for directory in bins:
+        resolved = directory
+        if resolved in seen:
+            continue
+        seen.add(resolved)
+        unique.append(directory)
+    return unique
+
+
+def is_executable(path: Path) -> bool:
+    return path.is_file() and os.access(path, os.X_OK)
+
+
+def is_config_helper(command: str) -> bool:
+    base = Path(command).name
+    return base.endswith("-config") or base.endswith("_config") or base == "pkg-config"
+
+
+def is_sourced_only(name: str) -> bool:
+    return (
+        "completion" in name
+        or name.endswith("-completions")
+        or name in {"bash-git-prompt", "zsh-git-prompt", "nvm"}
+    )
+
+
+def prefix_bins() -> list[Path]:
+    dirs = [
+        HOMEBREW / "bin",
+        HOMEBREW / "sbin",
+        Path("/usr/local/bin"),
+        Path("/usr/local/sbin"),
+        Path.home() / ".local" / "bin",
+        Path.home() / ".cargo" / "bin",
+    ]
+    brew = shutil.which("brew")
+    if brew:
+        try:
+            prefix = Path(
+                subprocess.check_output(
+                    ["brew", "--prefix"],
+                    text=True,
+                    stderr=subprocess.DEVNULL,
+                ).strip()
+            )
+            dirs.extend([prefix / "bin", prefix / "sbin"])
+        except (subprocess.CalledProcessError, FileNotFoundError):
+            pass
+    seen: set[Path] = set()
+    unique: list[Path] = []
+    for directory in dirs:
+        if directory in seen:
+            continue
+        seen.add(directory)
+        unique.append(directory)
+    return unique
+
+
+def keg_executables(keg: str) -> list[str]:
+    names: list[str] = []
+    seen: set[str] = set()
+    for directory in keg_bins(keg):
+        if not directory.exists():
+            continue
+        for candidate in sorted(directory.iterdir()):
+            if not is_executable(candidate) or candidate.name in seen:
+                continue
+            seen.add(candidate.name)
+            names.append(candidate.name)
+    return names
+
+
+def usable_executables(keg: str) -> list[str]:
+    return [name for name in keg_executables(keg) if not is_config_helper(name)]
+
+
+def candidate_commands(name: str) -> list[str]:
+    candidates = [name]
+    if "@" in name:
+        base, version = name.split("@", 1)
+        candidates.append(base + version)
+        candidates.append(base)
+    seen: set[str] = set()
+    unique: list[str] = []
+    for item in candidates:
+        if item and item not in seen:
+            seen.add(item)
+            unique.append(item)
+    return unique
+
+
+def discover_command(name: str, spec: dict) -> str | None:
+    keg = spec.get("keg") or name
+    keg_dirs = keg_bins(keg)
+    extra_dirs = prefix_bins()
+    for item in spec.get("extra_paths", []):
+        extra_dirs.append(Path(os.path.expandvars(item)))
+
+    def in_dirs(command: str, directories: list[Path]) -> bool:
+        return any(is_executable(directory / command) for directory in directories)
+
+    usable = usable_executables(keg)
+    for command in candidate_commands(name):
+        if is_config_helper(command):
+            continue
+        if command in usable or in_dirs(command, keg_dirs):
+            return command
+
+    if name in usable:
+        return name
+    prefixed = [
+        item
+        for item in usable
+        if item.startswith(name + "-") or item.startswith(name + "@")
+    ]
+    if prefixed:
+        return sorted(prefixed, key=lambda item: (len(item), item))[0]
+    if len(usable) == 1:
+        return usable[0]
+
+    for command in candidate_commands(name):
+        if is_config_helper(command):
+            continue
+        if shutil.which(command) or in_dirs(command, extra_dirs):
+            return command
+    return None
+
+
+def find_command(spec: dict) -> tuple[str, Path] | None:
+    command = spec.get("command")
+    if not command:
+        return None
+
+    keg = spec.get("keg")
+    search_dirs: list[Path] = []
+    if keg:
+        search_dirs.extend(keg_bins(keg))
+    for item in spec.get("extra_paths", []):
+        search_dirs.append(Path(os.path.expandvars(item)))
+
+    keg_hit = None
+    for directory in search_dirs:
+        candidate = directory / command
+        if is_executable(candidate):
+            keg_hit = candidate
+            break
+
+    path_hit = shutil.which(command)
+    path_path = Path(path_hit) if path_hit else None
+
+    if keg:
+        if keg_hit:
+            chosen = keg_hit
+        elif path_path and keg in path_path.resolve().parts:
+            chosen = path_path
+        else:
+            return None
+    elif path_path:
+        chosen = path_path
+    elif keg_hit:
+        chosen = keg_hit
+    else:
+        chosen = None
+        for directory in prefix_bins():
+            candidate = directory / command
+            if is_executable(candidate):
+                chosen = candidate
+                break
+        if chosen is None:
+            return None
+
+    on_path = shutil.which(command)
+    if on_path and Path(on_path).resolve() == chosen.resolve():
+        display = command
+    elif keg:
+        display = f"$(brew --prefix {keg})/bin/{command}"
+        # If brew --prefix points at an empty keg, use the real opt path.
+        prefix = brew_prefix(keg)
+        if not prefix or not is_executable(prefix / "bin" / command):
+            display = str(chosen)
+    else:
+        display = command if on_path else str(chosen)
+    return display, chosen
+
+
+def app_roots() -> list[Path]:
+    return [
+        Path("/Applications"),
+        Path("/Applications/Utilities"),
+        Path.home() / "Applications",
+    ]
+
+
+def find_app(app_name: str | None, package: str | None = None) -> Path | None:
+    if not app_name and not package:
+        return None
+    wanted = fold(app_name) if app_name else ""
+    wanted_stem = wanted[:-4] if wanted.endswith(".app") else wanted
+
+    for root in app_roots():
+        if not root.exists():
+            continue
+        if app_name:
+            exact = root / app_name
+            if exact.exists():
+                return exact
+        for candidate in root.iterdir():
+            name = fold(candidate.name)
+            stem = name[:-4] if name.endswith(".app") else name
+            if wanted and (name == wanted or stem == wanted_stem or stem.startswith(wanted_stem + " ")):
+                return candidate
+            if wanted_stem and stem.startswith(wanted_stem):
+                return candidate
+
+    if package:
+        for caskroom in (HOMEBREW / "Caskroom" / package, Path("/usr/local/Caskroom") / package):
+            if not caskroom.exists():
+                continue
+            for candidate in caskroom.glob("*/*.app"):
+                return candidate
+            if app_name:
+                for candidate in caskroom.glob(f"*/{app_name}"):
+                    if candidate.exists():
+                        return candidate
+        token = fold(package.replace("-", " "))
+        token_stem = token[:-4] if token.endswith(".app") else token
+        compact = token_stem.replace(" ", "")
+        for root in app_roots():
+            if not root.exists():
+                continue
+            for candidate in root.iterdir():
+                stem = fold(candidate.name)
+                if stem.endswith(".app"):
+                    stem = stem[:-4]
+                compact_stem = stem.replace(" ", "")
+                if stem == token_stem or compact_stem == compact:
+                    return candidate
+                if compact and compact_stem.startswith(compact):
+                    return candidate
+    return None
+
+
+def resolve_group(entry: dict, groups: dict) -> str | None:
+    name = entry["name"]
+    if name in groups.get("join", {}):
+        return groups["join"][name]
+    heading = entry["heading"]
+    if heading and heading != "??" and heading not in groups.get("skip_headings", []):
+        return heading
+    return groups.get("rehome", {}).get(name)
+
+
+def teacher_for(name: str, teachers: dict, group: str, command: str) -> dict:
+    if name in teachers:
+        teacher = dict(teachers[name])
+        teacher.setdefault("related", [name])
+        teacher.setdefault("help", f"{command} --help")
+        return teacher
+    return {
+        "job": f"Use `{command}` for {group} work on this machine.",
+        "when": [f"Reach for it when the job matches {group}."],
+        "avoid": ["Do not invent flags; read live help first."],
+        "features": ["Read live help before choosing flags."],
+        "related": [name],
+        "help": f"{command} --help",
+    }
+
+
+def render_card(
+    name: str,
+    group: str,
+    command: str,
+    teacher: dict,
+    prefer: str | None,
+    in_dictionary: bool,
+    catalog_names: set[str],
+) -> str:
+    lines = [
+        f"# {name}",
+        "",
+        f"Group: {group}",
+        f"Command: `{command}`",
+        "",
+        "## Job",
+        "",
+        teacher["job"],
+        "",
+        "## When to use",
+        "",
+    ]
+    for item in teacher.get("when", []):
+        lines.append(f"- {item}")
+    if prefer and prefer in catalog_names:
+        lines.append(
+            f"- Prefer `{prefer}` when both are installed and the job is the same."
+        )
+    for item in teacher.get("avoid", []):
+        lines.append(f"- {item}")
+    lines.extend(["", "## Features that matter", ""])
+    for item in teacher.get("features", []):
+        lines.append(f"- {item}")
+    related = [item for item in teacher.get("related") or [name] if item in catalog_names]
+    if not related:
+        related = [name]
+    lines.extend(
+        [
+            "",
+            "## Related tools",
+            "",
+            "Read in this order: " + ", then ".join(f"`{item}`" for item in related) + ".",
+            "",
+            "## Live help",
+            "",
+            f"`{teacher.get('help') or command + ' --help'}`",
+        ]
+    )
+    if in_dictionary:
+        lines.extend(
+            [
+                "",
+                "## Dictionary",
+                "",
+                f"Read `$HOME/.dotfiles/mac/homebrew.md` entry `{name}` and follow it.",
+            ]
+        )
+    lines.append("")
+    return "\n".join(lines)
+
+
+def generate() -> int:
+    groups = load_json("groups.json")
+    commands = load_json("commands.json")
+    teachers = load_json("teachers.json")
+    dict_names = dictionary_names()
+    skip_kinds = set(groups.get("skip_kinds", []))
+    skip_packages = set(groups.get("skip_packages", []))
+    skip_headings = set(groups.get("skip_headings", []))
+
+    pending: list[dict] = []
+    seen: set[str] = set()
+    for entry in parse_brewfile():
+        name = entry["name"]
+        if entry["kind"] in skip_kinds:
+            continue
+        if name in skip_packages or name.startswith("font-") or is_sourced_only(name):
+            continue
+        if entry["heading"] in skip_headings:
+            continue
+        if name in seen:
+            continue
+        group = resolve_group(entry, groups)
+        if not group:
+            continue
+        spec = dict(commands.get(name, {}))
+        if entry["kind"] == "brew" and "keg" not in spec:
+            spec["keg"] = name
+        if "command" not in spec and "app" not in spec:
+            discovered = discover_command(name, spec) if entry["kind"] == "brew" else None
+            if discovered:
+                spec["command"] = discovered
+            elif entry["kind"] == "brew":
+                spec["command"] = name
+        found = find_command(spec) if spec.get("command") else None
+        if not found and entry["kind"] == "brew":
+            discovered = discover_command(name, spec)
+            if discovered and discovered != spec.get("command"):
+                spec["command"] = discovered
+                found = find_command(spec)
+        app = find_app(spec.get("app"), name if entry["kind"] == "cask" else None)
+        if found and is_config_helper(found[0]) and not app:
+            found = None
+        if not found and not app:
+            continue
+        if found:
+            display = found[0]
+        else:
+            app_label = app.name[:-4] if app and app.name.endswith(".app") else (app.name if app else name)
+            quoted = app_label if app_label.isalnum() else json.dumps(app_label, ensure_ascii=False)
+            display = f"open -a {quoted}"
+        pending.append(
+            {
+                "name": name,
+                "kind": entry["kind"],
+                "group": group,
+                "command": display,
+                "prefer": groups.get("prefer", {}).get(name),
+                "dictionary": name in dict_names,
+            }
+        )
+        seen.add(name)
+
+    catalog_names = {item["name"] for item in pending}
+    catalog: list[dict] = []
+    for item in pending:
+        teacher = teacher_for(item["name"], teachers, item["group"], item["command"])
+        item["job"] = teacher["job"]
+        item["card"] = f"cards/{card_filename(item['name'])}"
+        catalog.append(item)
+
+    if CARDS.exists():
+        for old in CARDS.glob("*.md"):
+            old.unlink()
+    CARDS.mkdir(parents=True, exist_ok=True)
+
+    grouped: dict[str, list[dict]] = {}
+    for item in catalog:
+        grouped.setdefault(item["group"], []).append(item)
+        teacher = teacher_for(item["name"], teachers, item["group"], item["command"])
+        (CARDS / card_filename(item["name"])).write_text(
+            render_card(
+                item["name"],
+                item["group"],
+                item["command"],
+                teacher,
+                item["prefer"],
+                item["dictionary"],
+                catalog_names,
+            )
+        )
+
+    index = {"groups": [], "tools": catalog}
+    index_lines = [
+        "# Toolchain groups",
+        "",
+        "Match a job to a group, then inspect one card with `toolchain show <name>`.",
+        "Do not load every card into context.",
+        "",
+    ]
+    group_jobs = groups.get("group_jobs", {})
+    for group, tools in grouped.items():
+        job = group_jobs.get(group, f"{group} tools on this machine.")
+        index["groups"].append(
+            {
+                "name": group,
+                "job": job,
+                "tools": [item["name"] for item in tools],
+            }
+        )
+        index_lines.append(f"## {group}")
+        index_lines.append("")
+        index_lines.append(job)
+        index_lines.append("")
+        for item in tools:
+            index_lines.append(f"- `{item['name']}` — {item['job']}")
+        index_lines.append("")
+
+    CATALOG.mkdir(parents=True, exist_ok=True)
+    (CATALOG / "index.json").write_text(json.dumps(index, indent=2) + "\n")
+    (CATALOG / "INDEX.md").write_text("\n".join(index_lines))
+    print(f"wrote {len(catalog)} tools in {len(grouped)} groups")
+    return 0
+
+
+def load_index() -> dict:
+    path = CATALOG / "index.json"
+    if not path.exists():
+        sys.stderr.write("toolchain: catalog missing; run toolchain generate\n")
+        sys.exit(1)
+    return json.loads(path.read_text())
+
+
+def cmd_groups() -> int:
+    load_index()
+    sys.stdout.write((CATALOG / "INDEX.md").read_text())
+    return 0
+
+
+def cmd_search(query: str) -> int:
+    index = load_index()
+    tokens = [part for part in re.split(r"\W+", query.lower()) if part]
+    if not tokens:
+        sys.stderr.write("toolchain: search needs a job\n")
+        return 1
+
+    scored = []
+    for tool in index["tools"]:
+        hay = " ".join(
+            [tool["name"], tool["group"], tool["job"], tool["command"]]
+        ).lower()
+        hits = sum(token in hay for token in tokens)
+        if hits:
+            name_hits = sum(token in tool["name"].lower() or token in tool["command"].lower() for token in tokens)
+            scored.append((hits + name_hits, tool))
+    if not scored:
+        print("No matching tools.")
+        return 0
+    best = max(score for score, _ in scored)
+    chosen = [item for item in scored if item[0] == best or item[0] == len(tokens)]
+    if not any(score == len(tokens) for score, _ in scored):
+        chosen = scored
+    chosen.sort(key=lambda item: (-item[0], item[1]["name"]))
+    for _, tool in chosen[:20]:
+        print(f"{tool['name']}\t{tool['group']}\t{tool['job']}")
+    return 0
+
+
+def cmd_show(name: str) -> int:
+    path = CARDS / card_filename(name)
+    if not path.exists():
+        sys.stderr.write(f"toolchain: no card for {name}\n")
+        return 1
+    sys.stdout.write(path.read_text())
+    return 0
+
+
+def usage() -> int:
+    sys.stderr.write(
+        "Usage: toolchain groups\n"
+        "       toolchain search <job>\n"
+        "       toolchain show <name>\n"
+        "       toolchain generate\n"
+    )
+    return 1
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) < 2:
+        return usage()
+    action = argv[1]
+    if action == "generate":
+        return generate()
+    if action == "groups":
+        return cmd_groups()
+    if action == "search" and len(argv) >= 3:
+        return cmd_search(" ".join(argv[2:]))
+    if action == "show" and len(argv) == 3:
+        return cmd_show(argv[2])
+    return usage()
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

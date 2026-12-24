@@ -1,0 +1,2458 @@
+{
+  "mas": {
+    "job": "List, install, and upgrade Mac App Store apps from the shell.",
+    "when": ["Reach for it when a job needs a Mac App Store app that is already purchased."],
+    "avoid": ["Do not use it for Homebrew formulae or casks."],
+    "features": ["`mas list` shows installed App Store apps.", "`mas search` finds an app id before install."],
+    "related": ["mas"],
+    "help": "mas --help"
+  },
+  "subversion": {
+    "job": "Work with a Subversion checkout.",
+    "when": ["Reach for it when the project is still on SVN."],
+    "avoid": ["Do not use it in a Git repository."],
+    "features": ["`svn status` and `svn diff` are the safe first reads.", "`svn info` shows the repository URL."],
+    "related": ["subversion", "gh"],
+    "help": "svn help"
+  },
+  "brew-new-formulae": {
+    "job": "Find Homebrew formulae that are new or not yet installed.",
+    "when": ["Reach for it when asked to discover packages, not when installing a named tool."],
+    "avoid": ["Do not dump the whole Homebrew catalog into context."],
+    "features": ["Use it to search, then install only the named package."],
+    "related": ["brew-new-formulae"],
+    "help": "brew-new-formulae --help"
+  },
+  "asdf": {
+    "job": "Switch language runtimes from the versions in `.tool-versions`.",
+    "when": ["Reach for it when a project pins Ruby, Python, Node, or Go through asdf."],
+    "avoid": ["Do not install a second version manager for a language asdf already manages."],
+    "features": ["`asdf current` shows the active versions.", "`asdf list` shows installed versions."],
+    "related": ["asdf", "rbenv"],
+    "help": "asdf --help"
+  },
+  "rbenv": {
+    "job": "Switch the Ruby version for a project.",
+    "when": ["Reach for it when `.ruby-version` or a gem error points at the wrong Ruby."],
+    "avoid": ["Do not use it for Python or Node."],
+    "features": ["`rbenv version` shows the active Ruby.", "`rbenv versions` lists installed Rubies."],
+    "related": ["rbenv", "ruby-build", "asdf"],
+    "help": "rbenv --help"
+  },
+  "ruby-build": {
+    "job": "Install a Ruby version for rbenv.",
+    "when": ["Reach for it when the needed Ruby is not installed."],
+    "avoid": ["Do not compile Ruby unless the version is missing."],
+    "features": ["`ruby-build --definitions` lists installable versions."],
+    "related": ["ruby-build", "rbenv"],
+    "help": "ruby-build --help"
+  },
+  "ruby-install": {
+    "job": "Install a Ruby version outside rbenv.",
+    "when": ["Reach for it when asked to install Ruby with ruby-install."],
+    "avoid": ["Prefer rbenv when the project already uses it."],
+    "features": ["Installs MRI, JRuby, or TruffleRuby into a prefix."],
+    "related": ["ruby-install", "rbenv"],
+    "help": "ruby-install --help"
+  },
+  "rbenv-gemset": {
+    "job": "Isolate gem sets under rbenv.",
+    "when": ["Reach for it when a project uses rbenv gemsets."],
+    "avoid": ["Do not invent a gemset when Bundler already isolates the project."],
+    "features": ["Works as an rbenv plugin."],
+    "related": ["rbenv-gemset", "rbenv"],
+    "help": "rbenv gemset --help"
+  },
+  "rust": {
+    "job": "Compile and run Rust with rustc and cargo.",
+    "when": ["Reach for cargo when the project has Cargo.toml."],
+    "avoid": ["Do not call rustc by hand for a Cargo project."],
+    "features": ["`cargo test` and `cargo build` are the usual loop.", "`rustc --version` confirms the toolchain."],
+    "related": ["rust"],
+    "help": "cargo --help"
+  },
+  "scala": {
+    "job": "Run the Scala REPL or compiler.",
+    "when": ["Reach for it when the project is Scala and no wrapper is present."],
+    "avoid": ["Prefer the project's sbt or mill wrapper when one exists."],
+    "features": ["`scala` starts the REPL.", "`scalac` compiles sources."],
+    "related": ["scala", "openjdk"],
+    "help": "scala -help"
+  },
+  "yarn": {
+    "job": "Install and run JavaScript packages with Yarn.",
+    "when": ["Reach for it when the repo has yarn.lock."],
+    "avoid": ["Do not mix npm install into a Yarn lockfile unless asked."],
+    "features": ["`yarn install` respects the lockfile.", "`yarn run` executes package scripts."],
+    "related": ["yarn"],
+    "help": "yarn --help"
+  },
+  "openjdk": {
+    "job": "Run Java tools from the Homebrew JDK.",
+    "when": ["Reach for it when `java` on PATH is missing or the project needs this JDK."],
+    "avoid": ["Do not assume `/usr/bin/java` is a full JDK."],
+    "features": ["Homebrew OpenJDK is keg-only; use `$(brew --prefix openjdk)/bin/java` when PATH misses it."],
+    "related": ["openjdk", "maven", "gradle", "visualvm"],
+    "help": "java -help"
+  },
+  "awscli": {
+    "job": "Call AWS APIs from the shell.",
+    "when": ["Reach for it when the job is S3, IAM, Lambda, or another AWS API."],
+    "avoid": ["Do not invent resource names; list them first."],
+    "features": ["`aws sts get-caller-identity` checks credentials.", "`--output json` keeps results parseable.", "`--query` filters with JMESPath."],
+    "related": ["awscli", "aws-sam-cli"],
+    "help": "aws help"
+  },
+  "aws-sam-cli": {
+    "job": "Build and invoke AWS SAM applications locally.",
+    "when": ["Reach for it when the repo has template.yaml or template.yml for SAM."],
+    "avoid": ["Do not use it for a plain CloudFormation stack with no SAM transform."],
+    "features": ["`sam build` prepares artifacts.", "`sam local invoke` runs a function locally."],
+    "related": ["aws-sam-cli", "awscli"],
+    "help": "sam --help"
+  },
+  "devspace": {
+    "job": "Develop against a Kubernetes cluster with DevSpace.",
+    "when": ["Reach for it when the repo has a devspace.yaml."],
+    "avoid": ["Do not use it as a generic kubectl replacement."],
+    "features": ["`devspace dev` starts the project's development session."],
+    "related": ["devspace", "kubectl", "k9s"],
+    "help": "devspace --help"
+  },
+  "gh": {
+    "job": "Work with GitHub pull requests, issues, checks, and releases.",
+    "when": ["Reach for it for any GitHub API or pull-request job."],
+    "avoid": ["Prefer gh to hub. Do not scrape github.com HTML."],
+    "features": ["`gh pr view`, `gh pr checks`, and `gh api` cover most jobs.", "`gh api --jq` filters JSON without a second tool."],
+    "related": ["gh", "hub", "git-delta"],
+    "help": "gh --help"
+  },
+  "claude-code": {
+    "job": "Run Claude Code from the terminal.",
+    "when": ["Reach for it when asked to start or inspect a Claude Code session."],
+    "avoid": ["Do not start an interactive Claude session just to answer a coding question you can do yourself."],
+    "features": ["`claude` starts the CLI.", "Project instructions live in CLAUDE.md."],
+    "related": ["claude-code", "claude", "cursor"],
+    "help": "claude --help"
+  },
+  "gemini-cli": {
+    "job": "Run Gemini CLI from the terminal.",
+    "when": ["Reach for it when asked to use Gemini CLI."],
+    "avoid": ["Do not start an interactive session unless the user asked."],
+    "features": ["Global context lives in ~/.gemini/GEMINI.md."],
+    "related": ["gemini-cli", "claude-code"],
+    "help": "gemini --help"
+  },
+  "ollama": {
+    "job": "Run local models through Ollama.",
+    "when": ["Reach for it when the job needs a local model already pulled on this machine."],
+    "avoid": ["Do not pull a large model unless asked."],
+    "features": ["`ollama list` shows local models.", "`ollama run <model>` starts a prompt."],
+    "related": ["ollama", "ollama-app"],
+    "help": "ollama --help"
+  },
+  "vim": {
+    "job": "Edit a file in Vim when a GUI editor is the wrong tool.",
+    "when": ["Reach for it for a small terminal edit the user asked to make in Vim."],
+    "avoid": ["Prefer the agent's own file-edit tool for ordinary code changes."],
+    "features": ["`vim -es` can apply Ex commands non-interactively."],
+    "related": ["vim", "visual-studio-code"],
+    "help": "vim --help"
+  },
+  "jupyterlab": {
+    "job": "Open or run Jupyter notebooks.",
+    "when": ["Reach for it when the project uses .ipynb files."],
+    "avoid": ["Do not start a notebook server unless asked."],
+    "features": ["`jupyter lab` starts the app.", "`jupyter nbconvert` exports a notebook."],
+    "related": ["jupyterlab", "anaconda"],
+    "help": "jupyter --help"
+  },
+  "sqlite": {
+    "job": "Query a SQLite database file.",
+    "when": ["Reach for sqlite3 when the data is a .sqlite or .db file."],
+    "avoid": ["Do not start a server; SQLite is a file."],
+    "features": ["`sqlite3 file.db '.tables'` lists tables.", "`-header -csv` makes output parseable."],
+    "related": ["sqlite", "db-browser-for-sqlite"],
+    "help": "sqlite3 -help"
+  },
+  "freetds": {
+    "job": "Query Microsoft SQL Server or Sybase with tsql.",
+    "when": ["Reach for it when the database is SQL Server and no project client is configured."],
+    "avoid": ["Do not use it for Postgres, MySQL, or SQLite."],
+    "features": ["`tsql` is the command-line client."],
+    "related": ["freetds", "datagrip"],
+    "help": "tsql -h"
+  },
+  "mysql": {
+    "job": "Query the local MySQL service.",
+    "when": ["Reach for it when the project uses MySQL."],
+    "avoid": ["Do not drop databases or run unbounded writes."],
+    "features": ["`mysql -e` runs one statement.", "`brew services` shows whether the server is up."],
+    "related": ["mysql", "datagrip"],
+    "help": "mysql --help"
+  },
+  "postgresql@15": {
+    "job": "Query PostgreSQL with psql.",
+    "when": ["Reach for it when the project uses Postgres."],
+    "avoid": ["Do not assume psql is on PATH; Homebrew Postgres is often keg-only."],
+    "features": ["Run the Command on this card; Homebrew often keeps psql off PATH.", "`\\dt` lists tables."],
+    "related": ["postgresql@15", "datagrip"],
+    "help": "psql --help"
+  },
+  "postgresql@16": {
+    "job": "Query PostgreSQL with psql.",
+    "when": ["Reach for it when the project uses Postgres."],
+    "avoid": ["Do not assume psql is on PATH; Homebrew Postgres is often keg-only."],
+    "features": ["Run the Command on this card; Homebrew often keeps psql off PATH.", "`\\dt` lists tables."],
+    "related": ["postgresql@16", "datagrip"],
+    "help": "psql --help"
+  },
+  "postgresql@17": {
+    "job": "Query PostgreSQL with psql.",
+    "when": ["Reach for it when the project uses Postgres."],
+    "avoid": ["Do not assume psql is on PATH; Homebrew Postgres is often keg-only."],
+    "features": ["Run the Command on this card; Homebrew often keeps psql off PATH.", "`\\dt` lists tables."],
+    "related": ["postgresql@17", "datagrip"],
+    "help": "psql --help"
+  },
+  "postgresql@18": {
+    "job": "Query PostgreSQL with psql.",
+    "when": ["Reach for it when the project uses Postgres."],
+    "avoid": ["Do not assume psql is on PATH; Homebrew Postgres is often keg-only."],
+    "features": ["Run the Command on this card; Homebrew often keeps psql off PATH.", "`\\dt` lists tables."],
+    "related": ["postgresql@18", "datagrip"],
+    "help": "psql --help"
+  },
+  "nginx": {
+    "job": "Run or check the local nginx service.",
+    "when": ["Reach for it when a job needs the local reverse proxy."],
+    "avoid": ["Do not rewrite nginx config unless asked."],
+    "features": ["`nginx -t` tests config.", "`brew services` shows whether it is running."],
+    "related": ["nginx"],
+    "help": "nginx -h"
+  },
+  "mongocli": {
+    "job": "Manage MongoDB Atlas or Cloud Manager from the shell.",
+    "when": ["Reach for it when the job is MongoDB Atlas, not a local mongod."],
+    "avoid": ["Do not use it as a generic mongo shell."],
+    "features": ["`mongocli atlas` is the Atlas surface."],
+    "related": ["mongocli"],
+    "help": "mongocli --help"
+  },
+  "bat": {
+    "job": "Read a file with highlighting and line numbers.",
+    "when": ["Reach for it when showing a file to a person, or when line numbers help."],
+    "avoid": ["Prefer the agent's Read tool when the next step is editing."],
+    "features": ["`bat -p` prints plain text.", "`--style=plain` drops decorations."],
+    "related": ["bat", "eza"],
+    "help": "bat --help"
+  },
+  "eza": {
+    "job": "List directory contents with more structure than ls.",
+    "when": ["Reach for it when listing files for a person or checking a tree."],
+    "avoid": ["Prefer the agent's Glob tool when the next step is choosing files to read."],
+    "features": ["`eza -la` is the usual listing.", "`eza --tree` shows hierarchy."],
+    "related": ["eza", "lsd", "tree"],
+    "help": "eza --help"
+  },
+  "lsd": {
+    "job": "List directory contents with icons and color.",
+    "when": ["Reach for it only when eza is missing."],
+    "avoid": ["Prefer eza on this machine."],
+    "features": ["Same job as eza, weaker default here."],
+    "related": ["eza", "lsd"],
+    "help": "lsd --help"
+  },
+  "fzf": {
+    "job": "Fuzzy-filter a list on stdin.",
+    "when": ["Reach for it when a person must pick from many candidates."],
+    "avoid": ["Do not start an interactive fzf UI in a non-interactive agent turn."],
+    "features": ["`--filter` runs without the UI.", "Pipe file lists into it."],
+    "related": ["fzf"],
+    "help": "fzf --help"
+  },
+  "jq": {
+    "job": "Parse, filter, and rewrite JSON.",
+    "when": ["Reach for it whenever a command returns JSON."],
+    "avoid": ["Do not parse JSON with regex or ad-hoc Python if jq can do the filter."],
+    "features": ["`-r` prints raw strings.", "`-c` prints compact JSON.", "`.[]` iterates arrays."],
+    "related": ["jq", "ijq", "python-yq"],
+    "help": "jq --help"
+  },
+  "ijq": {
+    "job": "Explore a JSON document interactively with jq filters.",
+    "when": ["Reach for it when a person needs to try jq filters live."],
+    "avoid": ["Do not start the interactive UI in a non-interactive agent turn; use jq instead."],
+    "features": ["Same filter language as jq."],
+    "related": ["jq", "ijq"],
+    "help": "ijq --help"
+  },
+  "python-yq": {
+    "job": "Parse YAML, XML, or TOML with a jq-like syntax.",
+    "when": ["Reach for yq when the input is YAML or XML, not JSON."],
+    "avoid": ["Use jq for JSON."],
+    "features": ["The command is `yq`.", "`yq -o json` converts YAML to JSON for jq."],
+    "related": ["python-yq", "jq"],
+    "help": "yq --help"
+  },
+  "curl": {
+    "job": "Fetch a URL or call an HTTP API.",
+    "when": ["Reach for it for HTTP requests from the shell."],
+    "avoid": ["Do not pipe a download into a shell."],
+    "features": ["`-fsSL` fails on HTTP errors.", "`-H` sets headers.", "`-d` sends a body."],
+    "related": ["curl", "wget", "jq"],
+    "help": "curl --help"
+  },
+  "wget": {
+    "job": "Download a file or mirror a site.",
+    "when": ["Reach for it when the job is a download, not an API call."],
+    "avoid": ["Prefer curl for API requests."],
+    "features": ["`-O` writes to a named file."],
+    "related": ["wget", "curl"],
+    "help": "wget --help"
+  },
+  "tree": {
+    "job": "Print a directory tree.",
+    "when": ["Reach for it when the shape of a folder matters."],
+    "avoid": ["Do not dump a huge tree; limit depth."],
+    "features": ["`-L` limits depth.", "`-I` skips names."],
+    "related": ["tree", "eza"],
+    "help": "tree --help"
+  },
+  "mosh": {
+    "job": "Open a roaming SSH session that survives sleep and IP changes.",
+    "when": ["Reach for it when the user asks for a remote shell that must stay up."],
+    "avoid": ["Use ordinary ssh for a one-shot remote command."],
+    "features": ["Needs mosh on both ends."],
+    "related": ["mosh"],
+    "help": "mosh --help"
+  },
+  "socat": {
+    "job": "Relay two sockets, files, or commands.",
+    "when": ["Reach for it when a job needs a TCP or Unix-socket bridge."],
+    "avoid": ["Do not leave a listener running unless asked."],
+    "features": ["`socat - TCP:host:port` is the simple client form."],
+    "related": ["socat"],
+    "help": "socat -h"
+  },
+  "tmux": {
+    "job": "Keep a persistent terminal session that can be reattached.",
+    "when": ["Reach for it when a long job must survive the current turn."],
+    "avoid": ["Do not start tmux for a command that can finish in this session."],
+    "features": ["`tmux new -d` starts detached.", "`tmux capture-pane` reads output later."],
+    "related": ["tmux", "cmux"],
+    "help": "tmux -h"
+  },
+  "progress": {
+    "job": "Show progress of a running coreutils copy or similar command.",
+    "when": ["Reach for it when a long copy or compress is already running."],
+    "avoid": ["Do not start it for a short command."],
+    "features": ["Attaches to a running process by name."],
+    "related": ["progress"],
+    "help": "progress --help"
+  },
+  "i2p": {
+    "job": "Start the I2P router.",
+    "when": ["Reach for it when the user asks to use I2P."],
+    "avoid": ["Do not start the router unless asked."],
+    "features": ["`i2prouter start` brings the router up."],
+    "related": ["i2p"],
+    "help": "i2prouter --help"
+  },
+  "irssi": {
+    "job": "Chat on IRC from the terminal.",
+    "when": ["Reach for it when the user asks to use IRC."],
+    "avoid": ["Do not start an interactive IRC session unless asked."],
+    "features": ["Config lives in the user's irssi directory."],
+    "related": ["irssi"],
+    "help": "irssi --help"
+  },
+  "cocoapods": {
+    "job": "Install iOS dependencies with CocoaPods.",
+    "when": ["Reach for pod when the repo has a Podfile."],
+    "avoid": ["Do not use it for Swift Package Manager projects."],
+    "features": ["`pod install` reads the Podfile."],
+    "related": ["cocoapods", "ios-deploy"],
+    "help": "pod --help"
+  },
+  "duti": {
+    "job": "Set the default macOS app for a file type or URL scheme.",
+    "when": ["Reach for it when asked to change a default handler."],
+    "avoid": ["Do not change handlers unless asked."],
+    "features": ["Needs the app bundle id and UTI or extension."],
+    "related": ["duti"],
+    "help": "duti -h"
+  },
+  "ios-deploy": {
+    "job": "Install and debug an iOS app on a connected device.",
+    "when": ["Reach for it when a built .app must go onto a device."],
+    "avoid": ["Do not use it for the simulator; use simctl there."],
+    "features": ["Needs a paired device."],
+    "related": ["ios-deploy", "ideviceinstaller", "libimobiledevice"],
+    "help": "ios-deploy --help"
+  },
+  "ideviceinstaller": {
+    "job": "Install or list apps on a connected iOS device.",
+    "when": ["Reach for it when listing or installing an .ipa on a device."],
+    "avoid": ["Do not uninstall apps unless asked."],
+    "features": ["`ideviceinstaller list` shows installed apps."],
+    "related": ["ideviceinstaller", "libimobiledevice", "ios-deploy"],
+    "help": "ideviceinstaller --help"
+  },
+  "libimobiledevice": {
+    "job": "Talk to a connected iOS device: list devices, read info, take screenshots.",
+    "when": ["Reach for idevice_id when checking whether a device is connected."],
+    "avoid": ["Do not pair or unpair unless asked."],
+    "features": ["`idevice_id -l` lists device UDIDs.", "`ideviceinfo` reads device properties."],
+    "related": ["libimobiledevice", "ideviceinstaller", "ios-deploy"],
+    "help": "idevice_id --help"
+  },
+  "docker-compose": {
+    "job": "Start a multi-container app from compose.yaml or docker-compose.yml.",
+    "when": ["Reach for it when the repo has a Compose file."],
+    "avoid": ["Do not use it when OrbStack or Docker is not running."],
+    "features": ["`docker-compose ps` shows service state.", "`docker compose` may also work if the plugin is present."],
+    "related": ["docker-compose", "orbstack"],
+    "help": "docker-compose --help"
+  },
+  "docker-machine": {
+    "job": "Manage legacy docker-machine VMs.",
+    "when": ["Reach for it only when a project still uses docker-machine."],
+    "avoid": ["Prefer OrbStack for current container work."],
+    "features": ["`docker-machine ls` lists machines."],
+    "related": ["docker-machine", "orbstack"],
+    "help": "docker-machine --help"
+  },
+  "minikube": {
+    "job": "Run a local Kubernetes cluster.",
+    "when": ["Reach for it when the job needs a local cluster and minikube is the project's tool."],
+    "avoid": ["Do not start a cluster unless asked."],
+    "features": ["`minikube status` checks the cluster.", "`minikube kubectl --` runs kubectl against it."],
+    "related": ["minikube", "kubectl", "k9s"],
+    "help": "minikube --help"
+  },
+  "kubectl": {
+    "job": "Inspect and change a Kubernetes cluster.",
+    "when": ["Reach for it for any Kubernetes API job."],
+    "avoid": ["Do not delete namespaces or apply unreviewed manifests."],
+    "features": ["`kubectl get` and `kubectl describe` are the first reads.", "`-o json` keeps output parseable."],
+    "related": ["kubectl", "k9s", "kubecolor"],
+    "help": "kubectl --help"
+  },
+  "kubernetes-cli": {
+    "job": "Same kubectl binary as the kubectl formula.",
+    "when": ["Reach for kubectl."],
+    "avoid": ["Do not treat this as a second client."],
+    "features": ["The command is kubectl."],
+    "related": ["kubectl", "kubernetes-cli"],
+    "help": "kubectl --help"
+  },
+  "k9s": {
+    "job": "Browse a Kubernetes cluster in a terminal UI.",
+    "when": ["Reach for it when a person needs to watch cluster state."],
+    "avoid": ["Do not start the UI in a non-interactive agent turn; use kubectl."],
+    "features": ["Reads the current kubeconfig."],
+    "related": ["k9s", "kubectl"],
+    "help": "k9s --help"
+  },
+  "argo": {
+    "job": "Submit and inspect Argo Workflows.",
+    "when": ["Reach for it when the cluster runs Argo Workflows."],
+    "avoid": ["Do not use it for Argo CD unless the project says so."],
+    "features": ["`argo list` shows workflows."],
+    "related": ["argo", "kubectl"],
+    "help": "argo --help"
+  },
+  "avro-tools": {
+    "job": "Read or convert Avro files.",
+    "when": ["Reach for it when the data is Avro."],
+    "avoid": ["Do not use it for JSON or Parquet."],
+    "features": ["`avro-tools tojson` dumps records as JSON."],
+    "related": ["avro-tools", "jq"],
+    "help": "avro-tools --help"
+  },
+  "kafka": {
+    "job": "Inspect Kafka topics and brokers.",
+    "when": ["Reach for kafka-topics when the job is Kafka."],
+    "avoid": ["Do not create or delete topics unless asked."],
+    "features": ["`kafka-topics --list` needs a bootstrap server."],
+    "related": ["kafka"],
+    "help": "kafka-topics --help"
+  },
+  "rabbitmq": {
+    "job": "Inspect the local RabbitMQ broker.",
+    "when": ["Reach for rabbitmqctl when the job is RabbitMQ."],
+    "avoid": ["Do not reset the broker unless asked."],
+    "features": ["`rabbitmqctl status` shows whether it is up."],
+    "related": ["rabbitmq"],
+    "help": "rabbitmqctl help"
+  },
+  "redis": {
+    "job": "Query the local Redis service.",
+    "when": ["Reach for redis-cli when the project uses Redis."],
+    "avoid": ["Do not run FLUSHALL or unbounded deletes."],
+    "features": ["`redis-cli ping` checks the service.", "`SCAN` is safer than `KEYS`."],
+    "related": ["redis"],
+    "help": "redis-cli --help"
+  },
+  "dnsmasq": {
+    "job": "Run a local DNS or DHCP helper.",
+    "when": ["Reach for it when a job needs local DNS names."],
+    "avoid": ["Do not change system DNS unless asked."],
+    "features": ["Config is usually under Homebrew's etc directory."],
+    "related": ["dnsmasq", "doggo"],
+    "help": "dnsmasq --help"
+  },
+  "dnsviz": {
+    "job": "Analyze DNSSEC and DNS delegation.",
+    "when": ["Reach for it when the job is DNSSEC diagnosis."],
+    "avoid": ["Use doggo for a simple DNS lookup."],
+    "features": ["Produces a graph of the DNS chain."],
+    "related": ["dnsviz", "doggo"],
+    "help": "dnsviz --help"
+  },
+  "doggo": {
+    "job": "Look up DNS records from the shell.",
+    "when": ["Reach for it for A, AAAA, MX, TXT, and similar lookups."],
+    "avoid": ["Do not use it for packet capture."],
+    "features": ["`--json` keeps output parseable.", "Can query a chosen resolver."],
+    "related": ["doggo", "dnsviz"],
+    "help": "doggo --help"
+  },
+  "ettercap": {
+    "job": "Run Ettercap for network MITM analysis.",
+    "when": ["Reach for it only when the user explicitly asks for that analysis on a network they control."],
+    "avoid": ["Do not use it on networks the user does not own."],
+    "features": ["Needs elevated privileges for live capture."],
+    "related": ["ettercap", "wireshark-app"],
+    "help": "ettercap --help"
+  },
+  "ncdu": {
+    "job": "Find what is using disk space.",
+    "when": ["Reach for it when a folder is unexpectedly large."],
+    "avoid": ["Do not start the interactive UI in a non-interactive turn; use `ncdu -o` or `du`."],
+    "features": ["`-o` writes a scan file.", "`-f` reads one."],
+    "related": ["ncdu"],
+    "help": "ncdu --help"
+  },
+  "nmap": {
+    "job": "Scan hosts and ports on a network the user controls.",
+    "when": ["Reach for it when asked to discover hosts or open ports."],
+    "avoid": ["Do not scan networks the user does not own."],
+    "features": ["`-sn` is a ping scan.", "`-oX` writes XML."],
+    "related": ["nmap", "doggo"],
+    "help": "nmap --help"
+  },
+  "tailscale": {
+    "job": "Inspect or use the Tailscale network.",
+    "when": ["Reach for it when a host is on the tailnet."],
+    "avoid": ["Do not change Tailscale login or ACLs unless asked."],
+    "features": ["`tailscale status` lists peers.", "`tailscale ip` shows this node's address."],
+    "related": ["tailscale"],
+    "help": "tailscale --help"
+  },
+  "oath-toolkit": {
+    "job": "Generate or check OATH OTP codes.",
+    "when": ["Reach for oathtool when a job needs a TOTP or HOTP value."],
+    "avoid": ["Do not print secrets into logs."],
+    "features": ["`oathtool --totp` generates a time-based code."],
+    "related": ["oath-toolkit"],
+    "help": "oathtool --help"
+  },
+  "pinentry-mac": {
+    "job": "Prompt for a GPG passphrase in a macOS dialog.",
+    "when": ["Reach for it when GPG needs a pinentry program on this Mac."],
+    "avoid": ["Do not replace pinentry unless asked."],
+    "features": ["gpg-agent.conf points at this binary."],
+    "related": ["pinentry-mac", "gnupg"],
+    "help": "pinentry-mac --help"
+  },
+  "git-secret": {
+    "job": "Encrypt files in a Git repo with git-secret.",
+    "when": ["Reach for it when the repo already uses git-secret."],
+    "avoid": ["Do not add users or reveal secrets unless asked."],
+    "features": ["`git secret hide` encrypts tracked secrets."],
+    "related": ["git-secret", "gnupg"],
+    "help": "git secret --help"
+  },
+  "gnupg": {
+    "job": "Encrypt, sign, and inspect OpenPGP keys.",
+    "when": ["Reach for gpg when a job needs a signature or encrypted file."],
+    "avoid": ["Do not export secret keys."],
+    "features": ["`gpg --list-keys` shows public keys.", "`gpg --verify` checks a signature."],
+    "related": ["gnupg", "gpg-suite", "git-secret"],
+    "help": "gpg --help"
+  },
+  "reattach-to-user-namespace": {
+    "job": "Reach the macOS pasteboard from a tmux session.",
+    "when": ["Reach for it when pbcopy or pbpaste fails inside tmux."],
+    "avoid": ["Do not use it outside tmux."],
+    "features": ["Wraps a command so it joins the user namespace."],
+    "related": ["reattach-to-user-namespace", "tmux"],
+    "help": "reattach-to-user-namespace -h"
+  },
+  "hub": {
+    "job": "Older GitHub CLI that wraps git.",
+    "when": ["Reach for it only when gh is missing."],
+    "avoid": ["Prefer gh on this machine."],
+    "features": ["`hub pull-request` is the old PR command."],
+    "related": ["gh", "hub"],
+    "help": "hub --help"
+  },
+  "git-lfs": {
+    "job": "Fetch and store Git LFS objects.",
+    "when": ["Reach for it when the repo tracks large files with LFS."],
+    "avoid": ["Do not rewrite LFS history unless asked."],
+    "features": ["`git lfs ls-files` shows tracked objects.", "`git lfs pull` fetches them."],
+    "related": ["git-lfs", "gh"],
+    "help": "git lfs --help"
+  },
+  "legit": {
+    "job": "Run a small set of Git workflow commands.",
+    "when": ["Reach for it when the user asks for legit specifically."],
+    "avoid": ["Prefer ordinary git for status, branch, and commit."],
+    "features": ["Wraps common branch and sync operations."],
+    "related": ["legit", "gh"],
+    "help": "legit --help"
+  },
+  "git-delta": {
+    "job": "Render a Git diff with syntax highlighting.",
+    "when": ["Reach for delta when showing a diff to a person."],
+    "avoid": ["Prefer `git diff` without a pager when the next step is parsing the patch."],
+    "features": ["The command is `delta`.", "`git -c core.pager=delta diff` uses it once."],
+    "related": ["git-delta", "diff-so-fancy", "gh"],
+    "help": "delta --help"
+  },
+  "diff-so-fancy": {
+    "job": "Render a diff with friendlier hunks.",
+    "when": ["Reach for it when delta is the wrong fit and a person must read the diff."],
+    "avoid": ["Prefer delta for Git diffs on this machine."],
+    "features": ["Reads a unified diff on stdin."],
+    "related": ["git-delta", "diff-so-fancy"],
+    "help": "diff-so-fancy --help"
+  },
+  "aspell": {
+    "job": "Spell-check text.",
+    "when": ["Reach for it when asked to check spelling in a file."],
+    "avoid": ["Do not rewrite a file in place unless asked."],
+    "features": ["`aspell list` prints misspellings.", "`--lang` selects the dictionary."],
+    "related": ["aspell"],
+    "help": "aspell --help"
+  },
+  "pcre2": {
+    "job": "Search files with PCRE2 regular expressions.",
+    "when": ["Reach for pcre2grep when the pattern needs PCRE features grep lacks."],
+    "avoid": ["Prefer ag for ordinary code search."],
+    "features": ["`pcre2grep` is the search command."],
+    "related": ["pcre2", "the_silver_searcher"],
+    "help": "pcre2grep --help"
+  },
+  "the_silver_searcher": {
+    "job": "Search code quickly while respecting ignore files.",
+    "when": ["Reach for ag when searching a repository."],
+    "avoid": ["Do not use recursive grep when ag is installed."],
+    "features": ["The command is `ag`.", "`-l` lists files.", "`--hidden` includes dotfiles."],
+    "related": ["ripgrep", "the_silver_searcher", "ack", "ctags"],
+    "help": "ag --help"
+  },
+  "ack": {
+    "job": "Search code with ack.",
+    "when": ["Reach for it only when ag is missing."],
+    "avoid": ["Prefer ag on this machine."],
+    "features": ["Same job as ag, slower."],
+    "related": ["ripgrep", "the_silver_searcher", "ack"],
+    "help": "ack --help"
+  },
+  "ctags": {
+    "job": "Build a symbol index for a codebase.",
+    "when": ["Reach for it when a job needs tags for definitions."],
+    "avoid": ["Do not commit a tags file unless the project already does."],
+    "features": ["`ctags -R` indexes a tree."],
+    "related": ["ctags", "cscope", "the_silver_searcher"],
+    "help": "ctags --help"
+  },
+  "cscope": {
+    "job": "Find C symbols, callers, and includes.",
+    "when": ["Reach for it on a C or C++ tree."],
+    "avoid": ["Do not use it as a general text search; use ag."],
+    "features": ["Needs a cscope database first."],
+    "related": ["cscope", "ctags"],
+    "help": "cscope --help"
+  },
+  "gawk": {
+    "job": "Run GNU awk for text processing.",
+    "when": ["Reach for gawk when a script needs GNU awk features."],
+    "avoid": ["macOS awk is not GNU awk."],
+    "features": ["`gawk` is the GNU binary."],
+    "related": ["gawk", "awk"],
+    "help": "gawk --help"
+  },
+  "awk": {
+    "job": "Run awk for field-oriented text processing.",
+    "when": ["Reach for it for simple column filters."],
+    "avoid": ["Use gawk when the script needs GNU extensions."],
+    "features": ["Field separator is `-F`."],
+    "related": ["awk", "gawk"],
+    "help": "awk --help"
+  },
+  "parallel": {
+    "job": "Run a command over many inputs in parallel.",
+    "when": ["Reach for it when the same command must run on a list of files or arguments."],
+    "avoid": ["Do not raise the job count without a reason."],
+    "features": ["Reads arguments from stdin.", "`--dry-run` shows the commands first."],
+    "related": ["parallel"],
+    "help": "parallel --help"
+  },
+  "colordiff": {
+    "job": "Color a unified diff.",
+    "when": ["Reach for it when delta is not appropriate."],
+    "avoid": ["Prefer delta for Git diffs."],
+    "features": ["Wraps diff output with color."],
+    "related": ["colordiff", "git-delta"],
+    "help": "colordiff --help"
+  },
+  "p7zip": {
+    "job": "Create or extract 7z and other archives.",
+    "when": ["Reach for 7z when the archive is .7z, .zip, or another format 7z supports."],
+    "avoid": ["Do not extract over existing files without checking."],
+    "features": ["`7z l` lists contents.", "`7z x` extracts with paths."],
+    "related": ["p7zip", "xz"],
+    "help": "7z --help"
+  },
+  "xz": {
+    "job": "Compress or decompress xz files.",
+    "when": ["Reach for it when the file ends in .xz."],
+    "avoid": ["Do not recompress a file unless asked."],
+    "features": ["`xz -d` decompresses.", "`xz -l` lists archive info."],
+    "related": ["xz", "p7zip"],
+    "help": "xz --help"
+  },
+  "automake": {
+    "job": "Generate Makefile.in files from Makefile.am.",
+    "when": ["Reach for it when the project uses Autotools."],
+    "avoid": ["Do not run it in a CMake or Cargo project."],
+    "features": ["Usually run through `autoreconf`."],
+    "related": ["automake", "cmake"],
+    "help": "automake --help"
+  },
+  "cmake": {
+    "job": "Configure and build a CMake project.",
+    "when": ["Reach for it when the repo has CMakeLists.txt."],
+    "avoid": ["Do not mix an in-source build into a clean tree."],
+    "features": ["`cmake -S . -B build` configures.", "`cmake --build build` compiles."],
+    "related": ["cmake", "llvm"],
+    "help": "cmake --help"
+  },
+  "gradle": {
+    "job": "Build a Gradle project.",
+    "when": ["Reach for it when the repo has build.gradle and no wrapper."],
+    "avoid": ["Prefer `./gradlew` when the wrapper exists."],
+    "features": ["`gradle tasks` lists tasks."],
+    "related": ["gradle", "openjdk"],
+    "help": "gradle --help"
+  },
+  "maven": {
+    "job": "Build a Maven project.",
+    "when": ["Reach for mvn when the repo has pom.xml and no wrapper."],
+    "avoid": ["Prefer `./mvnw` when the wrapper exists."],
+    "features": ["The command is `mvn`.", "`mvn -q` reduces noise."],
+    "related": ["maven", "openjdk"],
+    "help": "mvn --help"
+  },
+  "stow": {
+    "job": "Symlink a package tree into a target directory.",
+    "when": ["Reach for it when a project is managed with GNU Stow."],
+    "avoid": ["Do not stow this dotfiles repo; it uses its own installer."],
+    "features": ["`stow -n` is a dry run."],
+    "related": ["stow"],
+    "help": "stow --help"
+  },
+  "llvm": {
+    "job": "Compile with the Homebrew LLVM toolchain.",
+    "when": ["Reach for it when the project needs Homebrew clang rather than Apple clang."],
+    "avoid": ["Do not replace the system compiler unless the project asks."],
+    "features": ["Homebrew LLVM is keg-only; use `$(brew --prefix llvm)/bin/clang`."],
+    "related": ["llvm", "cmake"],
+    "help": "clang --help"
+  },
+  "graphviz": {
+    "job": "Render a Graphviz graph to SVG, PNG, or PDF.",
+    "when": ["Reach for dot when the input is a .dot or .gv file."],
+    "avoid": ["Do not use it for d2 or PlantUML sources."],
+    "features": ["The command is `dot`.", "`-Tsvg` chooses the output format."],
+    "related": ["graphviz", "d2", "plantuml"],
+    "help": "dot --help"
+  },
+  "plantuml": {
+    "job": "Render a PlantUML diagram.",
+    "when": ["Reach for it when the source is PlantUML."],
+    "avoid": ["Do not use it for Graphviz or d2 sources."],
+    "features": ["Writes PNG or SVG next to the source."],
+    "related": ["plantuml", "d2", "graphviz"],
+    "help": "plantuml --help"
+  },
+  "d2": {
+    "job": "Render a d2 diagram.",
+    "when": ["Reach for it when the source is a .d2 file."],
+    "avoid": ["Do not use it for PlantUML or Graphviz sources."],
+    "features": ["`d2 in.d2 out.svg` writes the diagram."],
+    "related": ["d2", "plantuml", "graphviz"],
+    "help": "d2 --help"
+  },
+  "poppler": {
+    "job": "Extract text or metadata from a PDF.",
+    "when": ["Reach for pdftotext when a PDF must become text."],
+    "avoid": ["Use tesseract when the PDF is a scan with no text layer."],
+    "features": ["`pdftotext -layout` keeps columns.", "`pdfinfo` reads page count and metadata."],
+    "related": ["poppler", "tesseract", "pdf-diff"],
+    "help": "pdftotext --help"
+  },
+  "tesseract": {
+    "job": "OCR an image or scanned page.",
+    "when": ["Reach for it when text must be read from an image."],
+    "avoid": ["Use pdftotext first when the PDF already has a text layer."],
+    "features": ["`tesseract image.png stdout` prints the text.", "`-l` selects the language."],
+    "related": ["tesseract", "poppler", "imagemagick"],
+    "help": "tesseract --help"
+  },
+  "imagemagick": {
+    "job": "Convert, resize, or inspect images.",
+    "when": ["Reach for magick when an image must change format or size."],
+    "avoid": ["Do not overwrite the source file unless asked."],
+    "features": ["The command is `magick`.", "`magick identify` reads dimensions and format."],
+    "related": ["imagemagick", "libheif", "tesseract"],
+    "help": "magick --help"
+  },
+  "libheif": {
+    "job": "Convert HEIF or HEIC images.",
+    "when": ["Reach for heif-convert when the source is HEIC."],
+    "avoid": ["Use magick for ordinary JPEG or PNG work."],
+    "features": ["`heif-convert in.heic out.jpg` writes a JPEG."],
+    "related": ["libheif", "imagemagick"],
+    "help": "heif-convert --help"
+  },
+  "djvulibre": {
+    "job": "Read or convert DjVu documents.",
+    "when": ["Reach for ddjvu when the source is DjVu."],
+    "avoid": ["Do not use it for PDF."],
+    "features": ["`ddjvu` renders pages.", "`djvused` edits metadata."],
+    "related": ["djvulibre", "djvu2pdf"],
+    "help": "ddjvu --help"
+  },
+  "djvu2pdf": {
+    "job": "Convert a DjVu file to PDF.",
+    "when": ["Reach for it when a DjVu document must become PDF."],
+    "avoid": ["Do not use it for ordinary PDF work."],
+    "features": ["Wraps the DjVu toolchain."],
+    "related": ["djvu2pdf", "djvulibre"],
+    "help": "djvu2pdf --help"
+  },
+  "pdf-diff": {
+    "job": "Compare two PDFs visually or by content.",
+    "when": ["Reach for it when two PDF exports must be checked against each other."],
+    "avoid": ["Do not use it for source-code diffs."],
+    "features": ["Takes two PDF paths."],
+    "related": ["pdf-diff", "poppler"],
+    "help": "pdf-diff --help"
+  },
+  "potrace": {
+    "job": "Trace a bitmap into a vector outline.",
+    "when": ["Reach for it when a black-and-white image must become SVG or PDF."],
+    "avoid": ["Do not use it for photographs."],
+    "features": ["Reads a bitmap and writes a vector file."],
+    "related": ["potrace", "imagemagick", "inkscape"],
+    "help": "potrace --help"
+  },
+  "aview": {
+    "job": "Show an image as ASCII art in the terminal.",
+    "when": ["Reach for it when a person wants a terminal preview."],
+    "avoid": ["Do not use it for image conversion."],
+    "features": ["Renders to the terminal."],
+    "related": ["aview", "imagemagick"],
+    "help": "aview --help"
+  },
+  "markdown": {
+    "job": "Convert Markdown to HTML.",
+    "when": ["Reach for it when a Markdown file must become HTML."],
+    "avoid": ["Do not use it as a Markdown linter."],
+    "features": ["Reads a file and writes HTML."],
+    "related": ["markdown", "macdown"],
+    "help": "markdown --help"
+  },
+  "libxml2": {
+    "job": "Validate or query XML with xmllint.",
+    "when": ["Reach for xmllint when the file is XML."],
+    "avoid": ["Use jq for JSON and yq for YAML."],
+    "features": ["`xmllint --format` pretty-prints.", "`--xpath` extracts nodes."],
+    "related": ["libxml2", "tidy-html5"],
+    "help": "xmllint --help"
+  },
+  "tidy-html5": {
+    "job": "Clean and pretty-print HTML.",
+    "when": ["Reach for tidy when HTML is messy or needs a validity check."],
+    "avoid": ["Do not rewrite a source tree unless asked."],
+    "features": ["The command is `tidy`."],
+    "related": ["tidy-html5", "libxml2"],
+    "help": "tidy --help"
+  },
+  "ffmpeg": {
+    "job": "Convert, trim, or inspect audio and video.",
+    "when": ["Reach for it when a media file must change format, duration, or streams."],
+    "avoid": ["Do not re-encode unless the job needs it."],
+    "features": ["`ffprobe` inspects streams.", "`-c copy` remuxes without re-encoding."],
+    "related": ["ffmpeg", "yt-dlp", "vlc"],
+    "help": "ffmpeg --help"
+  },
+  "yt-dlp": {
+    "job": "Download audio or video from a URL.",
+    "when": ["Reach for it when the source is a video site yt-dlp supports."],
+    "avoid": ["Do not download unless asked. Prefer gallery-dl for image galleries."],
+    "features": ["`-F` lists formats.", "`-f` picks a format.", "`--print` can emit metadata without downloading."],
+    "related": ["yt-dlp", "gallery-dl", "ffmpeg"],
+    "help": "yt-dlp --help"
+  },
+  "gallery-dl": {
+    "job": "Download image galleries from a URL.",
+    "when": ["Reach for it when the source is an image gallery, not a video."],
+    "avoid": ["Prefer yt-dlp for video."],
+    "features": ["`--simulate` lists files without downloading."],
+    "related": ["gallery-dl", "yt-dlp"],
+    "help": "gallery-dl --help"
+  },
+  "cmux": {
+    "job": "Use the cmux terminal app for persistent sessions.",
+    "when": ["Reach for it when the user asks to work in cmux."],
+    "avoid": ["Use tmux for a headless persistent session."],
+    "features": ["GUI terminal; launch the app rather than a hidden daemon."],
+    "related": ["cmux", "tmux"],
+    "help": "open -a cmux"
+  },
+  "lulu": {
+    "job": "Inspect the LuLu outbound firewall.",
+    "when": ["Reach for it when the user asks about blocked outbound connections."],
+    "avoid": ["Do not change firewall rules unless asked."],
+    "features": ["GUI app."],
+    "related": ["lulu"],
+    "help": "open -a LuLu"
+  },
+  "rectangle": {
+    "job": "Move and resize windows with Rectangle.",
+    "when": ["Reach for it when the user asks to arrange windows."],
+    "avoid": ["Do not change Rectangle shortcuts unless asked."],
+    "features": ["GUI window manager."],
+    "related": ["rectangle"],
+    "help": "open -a Rectangle"
+  },
+  "karabiner-elements": {
+    "job": "Remap keys with Karabiner-Elements.",
+    "when": ["Reach for it when the job is a key remap on this Mac."],
+    "avoid": ["Do not edit the live config unless asked."],
+    "features": ["Config lives in ~/.config/karabiner/."],
+    "related": ["karabiner-elements", "kiibohd-configurator"],
+    "help": "open -a Karabiner-Elements"
+  },
+  "kiibohd-configurator": {
+    "job": "Configure a Kiibohd keyboard.",
+    "when": ["Reach for it when the user asks to change that keyboard's layout."],
+    "avoid": ["Do not flash firmware unless asked."],
+    "features": ["GUI configurator."],
+    "related": ["kiibohd-configurator", "karabiner-elements"],
+    "help": "open -a 'Kiibohd Configurator'"
+  },
+  "etcher": {
+    "job": "Write a disk image to a USB drive with Etcher.",
+    "when": ["Reach for it when the user asks to flash an image."],
+    "avoid": ["Do not write to a disk unless the user named the target."],
+    "features": ["GUI flasher. The app name is Etcher."],
+    "related": ["etcher"],
+    "help": "open -a Etcher"
+  },
+  "suspicious-package": {
+    "job": "Inspect a macOS installer package before opening it.",
+    "when": ["Reach for it when a .pkg must be examined."],
+    "avoid": ["Do not install the package unless asked."],
+    "features": ["Shows payload, scripts, and signature."],
+    "related": ["suspicious-package"],
+    "help": "open -a 'Suspicious Package'"
+  },
+  "visualvm": {
+    "job": "Profile a running JVM with VisualVM.",
+    "when": ["Reach for it when a Java process must be inspected."],
+    "avoid": ["Do not start it for a non-Java process."],
+    "features": ["GUI profiler."],
+    "related": ["visualvm", "openjdk"],
+    "help": "open -a VisualVM"
+  },
+  "claude": {
+    "job": "Open the Claude desktop app.",
+    "when": ["Reach for it when the user asks to use Claude Desktop."],
+    "avoid": ["Use claude-code for the terminal agent."],
+    "features": ["GUI app."],
+    "related": ["claude", "claude-code"],
+    "help": "open -a Claude"
+  },
+  "vibe-notch": {
+    "job": "Vibe Notch companion UI.",
+    "when": ["Reach for it only when the user asks for Vibe Notch."],
+    "avoid": ["Prefer claude-code for agent work."],
+    "features": ["Companion app around Claude."],
+    "related": ["claude-code", "vibe-notch"],
+    "help": "open -a 'Vibe Notch'"
+  },
+  "claudebar": {
+    "job": "Claude menu-bar companion.",
+    "when": ["Reach for it only when the user asks for ClaudeBar."],
+    "avoid": ["Prefer claude-code for agent work."],
+    "features": ["Menu-bar app."],
+    "related": ["claude-code", "claudebar"],
+    "help": "open -a ClaudeBar"
+  },
+  "cursor": {
+    "job": "Open a folder or file in Cursor.",
+    "when": ["Reach for it when the user asks to open something in Cursor."],
+    "avoid": ["Do not switch the user's editor unless asked."],
+    "features": ["`cursor <path>` opens the editor.", "The app is Cursor.app."],
+    "related": ["cursor", "visual-studio-code"],
+    "help": "cursor --help"
+  },
+  "chatgpt": {
+    "job": "Open the ChatGPT desktop app.",
+    "when": ["Reach for it when the user asks to use ChatGPT Desktop."],
+    "avoid": ["Do not start it for a job the current agent can do."],
+    "features": ["GUI app."],
+    "related": ["chatgpt"],
+    "help": "open -a ChatGPT"
+  },
+  "ollama-app": {
+    "job": "Ollama menu-bar app for local models.",
+    "when": ["Reach for the CLI `ollama` for model jobs."],
+    "avoid": ["Do not pull models unless asked."],
+    "features": ["The useful command is still `ollama`."],
+    "related": ["ollama", "ollama-app"],
+    "help": "ollama --help"
+  },
+  "visual-studio-code": {
+    "job": "Open a folder or file in Visual Studio Code.",
+    "when": ["Reach for it when the user asks to open something in VS Code."],
+    "avoid": ["Do not switch the user's editor unless asked."],
+    "features": ["The command is `code`."],
+    "related": ["visual-studio-code", "cursor"],
+    "help": "code --help"
+  },
+  "anaconda": {
+    "job": "Use the Anaconda Python distribution.",
+    "when": ["Reach for conda when the project uses an environment.yml or conda env."],
+    "avoid": ["Do not create a conda env when the project uses asdf or a venv."],
+    "features": ["`conda env list` shows environments."],
+    "related": ["anaconda", "asdf", "jupyterlab"],
+    "help": "conda --help"
+  },
+  "datagrip": {
+    "job": "Open a database in DataGrip.",
+    "when": ["Reach for it when the user asks to inspect a database in DataGrip."],
+    "avoid": ["Prefer psql, mysql, or sqlite3 for a one-shot query."],
+    "features": ["GUI database IDE."],
+    "related": ["datagrip", "postgresql@16", "mysql", "sqlite"],
+    "help": "open -a DataGrip"
+  },
+  "db-browser-for-sqlite": {
+    "job": "Open a SQLite file in DB Browser.",
+    "when": ["Reach for it when the user asks to browse a SQLite file in the GUI."],
+    "avoid": ["Prefer sqlite3 for a one-shot query."],
+    "features": ["GUI SQLite browser."],
+    "related": ["db-browser-for-sqlite", "sqlite"],
+    "help": "open -a 'DB Browser for SQLite'"
+  },
+  "transmission": {
+    "job": "Download a torrent with Transmission.",
+    "when": ["Reach for it when the user asks to fetch a torrent."],
+    "avoid": ["Do not start a download unless asked."],
+    "features": ["GUI BitTorrent client."],
+    "related": ["transmission"],
+    "help": "open -a Transmission"
+  },
+  "google-chrome": {
+    "job": "Open a URL in Google Chrome.",
+    "when": ["Reach for it when a job needs Chrome specifically."],
+    "avoid": ["Do not drive the user's browser unless asked."],
+    "features": ["`open -a 'Google Chrome' <url>` opens a page."],
+    "related": ["google-chrome", "chromedriver"],
+    "help": "open -a 'Google Chrome'"
+  },
+  "chromedriver": {
+    "job": "Drive Chrome from a browser automation script.",
+    "when": ["Reach for it when a test or script uses ChromeDriver."],
+    "avoid": ["Do not start a browser session unless the job needs one."],
+    "features": ["Version must match Chrome."],
+    "related": ["chromedriver", "google-chrome"],
+    "help": "chromedriver --help"
+  },
+  "firefox": {
+    "job": "Open a URL in Firefox.",
+    "when": ["Reach for it when a job needs Firefox."],
+    "avoid": ["Prefer the stable app over Nightly unless asked."],
+    "features": ["`open -a Firefox <url>` opens a page."],
+    "related": ["firefox", "firefox@nightly"],
+    "help": "open -a Firefox"
+  },
+  "firefox@nightly": {
+    "job": "Open a URL in Firefox Nightly.",
+    "when": ["Reach for it when the user asks for Nightly specifically."],
+    "avoid": ["Prefer stable Firefox for ordinary browsing."],
+    "features": ["App name is Firefox Nightly."],
+    "related": ["firefox", "firefox@nightly"],
+    "help": "open -a 'Firefox Nightly'"
+  },
+  "safari-technology-preview": {
+    "job": "Open a URL in Safari Technology Preview.",
+    "when": ["Reach for it when the user asks for Safari Technology Preview."],
+    "avoid": ["Prefer ordinary Safari unless asked."],
+    "features": ["Separate app from Safari."],
+    "related": ["safari-technology-preview"],
+    "help": "open -a 'Safari Technology Preview'"
+  },
+  "opera": {
+    "job": "Open a URL in Opera.",
+    "when": ["Reach for it when the user asks for Opera."],
+    "avoid": ["Do not switch the default browser."],
+    "features": ["GUI browser."],
+    "related": ["opera"],
+    "help": "open -a Opera"
+  },
+  "brave-browser@nightly": {
+    "job": "Open a URL in Brave Nightly.",
+    "when": ["Reach for it when the user asks for Brave Nightly."],
+    "avoid": ["Prefer Chrome or stable Firefox unless asked."],
+    "features": ["App name is Brave Browser Nightly."],
+    "related": ["brave-browser@nightly", "google-chrome"],
+    "help": "open -a 'Brave Browser Nightly'"
+  },
+  "zoom": {
+    "job": "Open Zoom.",
+    "when": ["Reach for it when the user asks to join or start a Zoom meeting."],
+    "avoid": ["Do not join a meeting unless asked."],
+    "features": ["App name is zoom.us."],
+    "related": ["zoom"],
+    "help": "open -a zoom.us"
+  },
+  "discord": {
+    "job": "Open Discord.",
+    "when": ["Reach for it when the user asks to use Discord."],
+    "avoid": ["Do not send messages unless asked."],
+    "features": ["GUI chat app."],
+    "related": ["discord"],
+    "help": "open -a Discord"
+  },
+  "orbstack": {
+    "job": "Run containers and Linux VMs with OrbStack.",
+    "when": ["Reach for it when a job needs Docker on this Mac."],
+    "avoid": ["Do not start OrbStack unless a container job needs it."],
+    "features": ["Provides the `docker` CLI when running."],
+    "related": ["orbstack", "docker-compose"],
+    "help": "docker --help"
+  },
+  "virtualbox": {
+    "job": "Run a VirtualBox VM.",
+    "when": ["Reach for it when the user asks for a VirtualBox guest."],
+    "avoid": ["Prefer OrbStack for ordinary container work."],
+    "features": ["`VBoxManage list vms` lists guests."],
+    "related": ["virtualbox", "orbstack"],
+    "help": "VBoxManage --help"
+  },
+  "postman": {
+    "job": "Open Postman to inspect an HTTP API.",
+    "when": ["Reach for it when the user asks to use Postman."],
+    "avoid": ["Prefer curl for a one-shot request."],
+    "features": ["GUI API client."],
+    "related": ["postman", "curl"],
+    "help": "open -a Postman"
+  },
+  "ngrok": {
+    "job": "Expose a local port through an ngrok tunnel.",
+    "when": ["Reach for it when a local server must be reachable from outside."],
+    "avoid": ["Do not open a tunnel unless asked."],
+    "features": ["`ngrok http <port>` starts a tunnel."],
+    "related": ["ngrok"],
+    "help": "ngrok --help"
+  },
+  "wireshark-app": {
+    "job": "Capture or read packets with Wireshark.",
+    "when": ["Reach for it when the user asks to inspect packets."],
+    "avoid": ["Do not capture on a network the user does not control."],
+    "features": ["GUI app. `tshark` may also be present."],
+    "related": ["wireshark-app", "nmap"],
+    "help": "open -a Wireshark"
+  },
+  "gpg-suite": {
+    "job": "Manage GPG keys in GPG Keychain.",
+    "when": ["Reach for it when the user asks to inspect keys in the GUI."],
+    "avoid": ["Prefer gpg for a one-shot sign or verify."],
+    "features": ["GUI for the gnupg keys."],
+    "related": ["gpg-suite", "gnupg"],
+    "help": "open -a 'GPG Keychain'"
+  },
+  "openvpn-connect": {
+    "job": "Connect an OpenVPN profile with OpenVPN Connect.",
+    "when": ["Reach for it when the user asks to use that VPN client."],
+    "avoid": ["Do not connect or disconnect unless asked."],
+    "features": ["GUI VPN client."],
+    "related": ["openvpn-connect"],
+    "help": "open -a 'OpenVPN Connect'"
+  },
+  "r-app": {
+    "job": "Run R from the R.app GUI or its R binary.",
+    "when": ["Reach for it when the project is R."],
+    "avoid": ["Do not install CRAN packages unless asked."],
+    "features": ["GUI and R shell."],
+    "related": ["r-app"],
+    "help": "open -a R"
+  },
+  "racket": {
+    "job": "Run Racket.",
+    "when": ["Reach for it when the project is Racket."],
+    "avoid": ["Do not use it for ordinary Python or Ruby work."],
+    "features": ["App name includes the version."],
+    "related": ["racket"],
+    "help": "open -a 'Racket v9.3'"
+  },
+  "protege": {
+    "job": "Edit an ontology in Protege.",
+    "when": ["Reach for it when the user asks to open an OWL or RDF ontology."],
+    "avoid": ["Do not start it for ordinary JSON or YAML."],
+    "features": ["GUI ontology editor."],
+    "related": ["protege"],
+    "help": "open -a Protege"
+  },
+  "blender": {
+    "job": "Open or script Blender.",
+    "when": ["Reach for it when the job is a 3D scene or Blender Python."],
+    "avoid": ["Do not render a long animation unless asked."],
+    "features": ["`blender --background --python` runs a script headless."],
+    "related": ["blender"],
+    "help": "blender --help"
+  },
+  "inkscape": {
+    "job": "Edit or export an SVG with Inkscape.",
+    "when": ["Reach for it when an SVG must be converted or edited."],
+    "avoid": ["Use d2, PlantUML, or Graphviz to generate a diagram from source."],
+    "features": ["`inkscape in.svg --export-filename=out.png` exports."],
+    "related": ["inkscape", "potrace", "drawio"],
+    "help": "inkscape --help"
+  },
+  "gimp": {
+    "job": "Edit a raster image in GIMP.",
+    "when": ["Reach for it when the user asks for GIMP."],
+    "avoid": ["Prefer magick for a simple convert or resize."],
+    "features": ["GUI editor; also has a batch mode."],
+    "related": ["gimp", "imagemagick"],
+    "help": "gimp --help"
+  },
+  "sketch": {
+    "job": "Open a Sketch design file.",
+    "when": ["Reach for it when the user asks to open a .sketch file."],
+    "avoid": ["Do not export assets unless asked."],
+    "features": ["GUI design app."],
+    "related": ["sketch"],
+    "help": "open -a Sketch"
+  },
+  "drawio": {
+    "job": "Open or export a draw.io diagram.",
+    "when": ["Reach for it when the file is a .drawio diagram."],
+    "avoid": ["Use d2 or PlantUML when the source is text."],
+    "features": ["App name is draw.io."],
+    "related": ["drawio", "d2"],
+    "help": "open -a draw.io"
+  },
+  "vlc": {
+    "job": "Play or transcode media with VLC.",
+    "when": ["Reach for it when the user asks to play a file, or when ffmpeg is the wrong fit."],
+    "avoid": ["Prefer ffmpeg for a scripted convert."],
+    "features": ["GUI player; `vlc` can also run from the shell."],
+    "related": ["vlc", "ffmpeg"],
+    "help": "vlc --help"
+  },
+  "mactex": {
+    "job": "Compile TeX documents with MacTeX.",
+    "when": ["Reach for it when the project is LaTeX."],
+    "avoid": ["Do not install extra TeX packages unless asked."],
+    "features": ["Provides pdflatex, xelatex, and friends."],
+    "related": ["mactex", "latexit"],
+    "help": "pdflatex --help"
+  },
+  "latexit": {
+    "job": "Render a LaTeX equation with LaTeXiT.",
+    "when": ["Reach for it when the user asks to typeset an equation in LaTeXiT."],
+    "avoid": ["Use MacTeX for a full document."],
+    "features": ["GUI equation editor."],
+    "related": ["latexit", "mactex"],
+    "help": "open -a LaTeXiT"
+  },
+  "macdown": {
+    "job": "Preview Markdown in MacDown.",
+    "when": ["Reach for it when the user asks to open Markdown in MacDown."],
+    "avoid": ["Prefer the agent's Read tool for ordinary Markdown inspection."],
+    "features": ["GUI Markdown editor."],
+    "related": ["macdown", "markdown"],
+    "help": "open -a MacDown"
+  },
+  "xquartz": {
+    "job": "Run X11 apps on macOS through XQuartz.",
+    "when": ["Reach for it when a tool needs an X11 display."],
+    "avoid": ["Do not start it for ordinary macOS GUI apps."],
+    "features": ["Provides the X11 server."],
+    "related": ["xquartz"],
+    "help": "open -a XQuartz"
+  },
+  "dosbox-x": {
+    "job": "Run DOS or early Windows software in DOSBox-X.",
+    "when": ["Reach for it when the user asks to run a DOS program."],
+    "avoid": ["Do not use it for ordinary macOS binaries."],
+    "features": ["`dosbox-x` starts the emulator."],
+    "related": ["dosbox-x"],
+    "help": "dosbox-x --help"
+  },
+  "neo4j": {
+    "job": "Query a Neo4j graph with Cypher.",
+    "when": ["Reach for cypher-shell when the database is Neo4j."],
+    "avoid": ["Do not use it for SQL databases."],
+    "features": ["Homebrew Neo4j is often keg-only.", "`cypher-shell` runs Cypher."],
+    "related": ["neo4j"],
+    "help": "cypher-shell --help"
+  },
+  "sqlbench": {
+    "job": "Benchmark SQL queries.",
+    "when": ["Reach for it when asked to measure query performance."],
+    "avoid": ["Do not run a benchmark against production unless asked."],
+    "features": ["Reads a SQL workload and reports timings."],
+    "related": ["sqlbench"],
+    "help": "sqlbench --help"
+  },
+  "renameutils": {
+    "job": "Rename files in an editor with qmv.",
+    "when": ["Reach for qmv when many files need a careful rename."],
+    "avoid": ["Do not start the interactive editor in a non-interactive turn; use `mv` for a single rename."],
+    "features": ["The command is `qmv`."],
+    "related": ["renameutils"],
+    "help": "qmv --help"
+  },
+  "ipfs-desktop": {
+    "job": "Open IPFS Desktop to add and fetch files on IPFS.",
+    "when": ["Reach for it when the user asks to use IPFS."],
+    "avoid": ["Do not start a daemon unless asked."],
+    "features": ["GUI IPFS node. The app name is IPFS Desktop."],
+    "related": ["ipfs-desktop"],
+    "help": "open -a 'IPFS Desktop'"
+  },
+  "tor-browser": {
+    "job": "Open a URL in Tor Browser.",
+    "when": ["Reach for it when the user asks to use Tor Browser."],
+    "avoid": ["Do not change Tor settings unless asked."],
+    "features": ["App name is Tor Browser."],
+    "related": ["tor-browser"],
+    "help": "open -a 'Tor Browser'"
+  },
+  "kubecolor": {
+    "job": "Colorize kubectl output.",
+    "when": ["Reach for it when showing kubectl output to a person."],
+    "avoid": ["Prefer plain kubectl when the next step is parsing the output."],
+    "features": ["Wraps kubectl."],
+    "related": ["kubecolor", "kubectl"],
+    "help": "kubecolor --help"
+  },
+  "kubeshark": {
+    "job": "Inspect Kubernetes cluster traffic with Kubeshark.",
+    "when": ["Reach for it when asked to watch cluster API traffic."],
+    "avoid": ["Do not start a capture unless asked."],
+    "features": ["Needs a cluster and elevated capture rights."],
+    "related": ["kubeshark", "kubectl"],
+    "help": "kubeshark --help"
+  },
+  "wireguard-tools": {
+    "job": "Inspect WireGuard interfaces with wg.",
+    "when": ["Reach for wg when the job is WireGuard state."],
+    "avoid": ["Do not change keys or peers unless asked."],
+    "features": ["The command is `wg`.", "`wg show` lists interfaces."],
+    "related": ["wireguard-tools"],
+    "help": "wg --help"
+  },
+  "git-tools": {
+    "job": "Run the extra Git helper commands from git-tools.",
+    "when": ["Reach for it when the user asks for a git-tools helper."],
+    "avoid": ["Prefer ordinary git for status, branch, and commit."],
+    "features": ["Helpers live beside git on PATH."],
+    "related": ["git-tools", "gh"],
+    "help": "git-tools --help"
+  },
+  "bcrypt": {
+    "job": "Encrypt or decrypt a file with bcrypt.",
+    "when": ["Reach for it when a file was encrypted with bcrypt."],
+    "avoid": ["Do not decrypt files unless asked."],
+    "features": ["`bcrypt` encrypts in place by default."],
+    "related": ["bcrypt"],
+    "help": "bcrypt --help"
+  },
+  "julia-app": {
+    "job": "Run Julia from the Julia app.",
+    "when": ["Reach for it when the project is Julia."],
+    "avoid": ["Do not install packages unless asked."],
+    "features": ["GUI and Julia REPL."],
+    "related": ["julia-app"],
+    "help": "open -a Julia"
+  },
+  "nzbvortex": {
+    "job": "Download NZB files with NZBVortex.",
+    "when": ["Reach for it when the user asks to fetch an NZB."],
+    "avoid": ["Do not start a download unless asked."],
+    "features": ["GUI NZB client."],
+    "related": ["nzbvortex"],
+    "help": "open -a 'NZBVortex 3'"
+  },
+  "wailbrew": {
+    "job": "Manage Homebrew packages in the WailBrew GUI.",
+    "when": ["Reach for it when the user asks to browse Homebrew in WailBrew."],
+    "avoid": ["Prefer brew for a named install or upgrade."],
+    "features": ["GUI Homebrew browser."],
+    "related": ["wailbrew", "brew-new-formulae"],
+    "help": "open -a WailBrew"
+  },
+  "wacom-inkspace": {
+    "job": "Open Wacom Inkspace for tablet notes and settings.",
+    "when": ["Reach for it when the user asks to use a Wacom tablet app."],
+    "avoid": ["Do not change tablet mapping unless asked."],
+    "features": ["GUI Wacom companion."],
+    "related": ["wacom-inkspace"],
+    "help": "open -a 'Wacom Inkspace App'"
+  },
+  "synergy": {
+    "job": "Share one keyboard and mouse across computers with Synergy.",
+    "when": ["Reach for it when the user asks to control another machine with Synergy."],
+    "avoid": ["Do not start sharing unless asked."],
+    "features": ["GUI keyboard and mouse sharing."],
+    "related": ["synergy"],
+    "help": "open -a Synergy"
+  },
+  "pomotodo": {
+    "job": "Track Pomodoro sessions in Pomotodo.",
+    "when": ["Reach for it when the user asks to open Pomotodo."],
+    "avoid": ["Do not start a timer unless asked."],
+    "features": ["GUI Pomodoro and todo app."],
+    "related": ["pomotodo"],
+    "help": "open -a Pomotodo"
+  },
+  "mos": {
+    "job": "Smooth or reverse mouse scrolling with Mos.",
+    "when": ["Reach for it when the user asks to change mouse scroll behavior."],
+    "avoid": ["Do not change scroll settings unless asked."],
+    "features": ["GUI mouse scroll helper."],
+    "related": ["mos"],
+    "help": "open -a Mos"
+  },
+  "deno": {
+    "job": "Run JavaScript and TypeScript with Deno.",
+    "when": ["Reach for it when the project is a Deno script or uses deno.json."],
+    "avoid": ["Do not use it for a Node project that expects node or npm."],
+    "features": ["`deno run` executes a file.", "`deno task` runs project tasks."],
+    "related": ["deno", "node"],
+    "help": "deno --help"
+  },
+  "crystal": {
+    "job": "Compile and run Crystal programs.",
+    "when": ["Reach for it when the project is Crystal."],
+    "avoid": ["Do not use it for Ruby files."],
+    "features": ["`crystal run` executes a file.", "`crystal spec` runs specs."],
+    "related": ["crystal"],
+    "help": "crystal --help"
+  },
+  "sbt": {
+    "job": "Build a Scala project with sbt.",
+    "when": ["Reach for it when the repo has build.sbt."],
+    "avoid": ["Do not start the interactive shell unless asked."],
+    "features": ["`sbt compile` and `sbt test` are the usual loop."],
+    "related": ["sbt", "scala"],
+    "help": "sbt --help"
+  },
+  "elixir": {
+    "job": "Run Elixir code.",
+    "when": ["Reach for it when the project is Elixir or Phoenix."],
+    "avoid": ["Prefer mix for a Mix project."],
+    "features": ["`elixir file.exs` runs a script."],
+    "related": ["elixir"],
+    "help": "elixir --help"
+  },
+  "node": {
+    "job": "Run JavaScript with Node.",
+    "when": ["Reach for it when a script or tool expects node."],
+    "avoid": ["Prefer the project's package manager for installs."],
+    "features": ["`node file.js` runs a script.", "`node --version` confirms the runtime."],
+    "related": ["node", "yarn", "deno"],
+    "help": "node --help"
+  },
+  "python@3.12": {
+    "job": "Run Python 3.12 from Homebrew.",
+    "when": ["Reach for python3.12 when the project pins that version."],
+    "avoid": ["Do not replace asdf or a project venv unless asked."],
+    "features": ["The command is `python3.12`."],
+    "related": ["python@3.12", "uv", "pipx"],
+    "help": "python3.12 --help"
+  },
+  "pipx": {
+    "job": "Install Python CLI tools in isolated environments.",
+    "when": ["Reach for it when a Python CLI should stay off the project venv."],
+    "avoid": ["Do not use it for library dependencies of a project."],
+    "features": ["`pipx list` shows installed apps.", "`pipx run` tries a tool once."],
+    "related": ["pipx", "uv", "python@3.12"],
+    "help": "pipx --help"
+  },
+  "poetry": {
+    "job": "Manage a Python project with Poetry.",
+    "when": ["Reach for it when the repo has poetry.lock or a Poetry pyproject."],
+    "avoid": ["Do not mix pip install into a Poetry environment unless asked."],
+    "features": ["`poetry install` respects the lockfile.", "`poetry run` uses the project env."],
+    "related": ["poetry", "uv"],
+    "help": "poetry --help"
+  },
+  "uv": {
+    "job": "Install and run Python packages quickly with uv.",
+    "when": ["Reach for it when the project uses uv.lock or asks for uv."],
+    "avoid": ["Do not replace Poetry or pip unless the project uses uv."],
+    "features": ["`uv sync` installs from the lockfile.", "`uv run` executes in the project env."],
+    "related": ["uv", "pipx", "poetry"],
+    "help": "uv --help"
+  },
+  "cask": {
+    "job": "Manage Emacs Lisp packages with Cask.",
+    "when": ["Reach for it when an Emacs project has a Cask file."],
+    "avoid": ["Do not use it for Homebrew casks."],
+    "features": ["`cask install` fetches Emacs packages."],
+    "related": ["cask"],
+    "help": "cask --help"
+  },
+  "aws-vault": {
+    "job": "Run AWS commands with credentials from aws-vault.",
+    "when": ["Reach for it when AWS keys live in aws-vault profiles."],
+    "avoid": ["Do not print secret keys."],
+    "features": ["`aws-vault list` shows profiles.", "`aws-vault exec <profile> -- aws ...` runs a command."],
+    "related": ["aws-vault", "awscli"],
+    "help": "aws-vault --help"
+  },
+  "azure-cli": {
+    "job": "Call Azure APIs from the shell.",
+    "when": ["Reach for az when the job is an Azure resource."],
+    "avoid": ["Do not invent resource names; list them first."],
+    "features": ["The command is `az`.", "`az account show` checks the login."],
+    "related": ["azure-cli"],
+    "help": "az --help"
+  },
+  "gcloud-cli": {
+    "job": "Call Google Cloud APIs from the shell.",
+    "when": ["Reach for gcloud when the job is a Google Cloud resource."],
+    "avoid": ["Do not invent project IDs; list them first."],
+    "features": ["`gcloud config list` shows the active project."],
+    "related": ["gcloud-cli"],
+    "help": "gcloud --help"
+  },
+  "terraform": {
+    "job": "Plan and apply infrastructure with Terraform.",
+    "when": ["Reach for it when the repo has .tf files."],
+    "avoid": ["Do not apply or destroy unless asked."],
+    "features": ["`terraform plan` is the safe first read.", "`terraform fmt` rewrites files."],
+    "related": ["terraform", "terraform-ls"],
+    "help": "terraform --help"
+  },
+  "terraform-ls": {
+    "job": "Run the Terraform language server.",
+    "when": ["Reach for it when an editor needs Terraform language support."],
+    "avoid": ["Do not start the server unless an editor job needs it."],
+    "features": ["`terraform-ls serve` starts the language server."],
+    "related": ["terraform-ls", "terraform"],
+    "help": "terraform-ls --help"
+  },
+  "gdisk": {
+    "job": "Inspect or edit GPT partition tables with gdisk.",
+    "when": ["Reach for it when the user asks to inspect a GPT disk."],
+    "avoid": ["Do not write a partition table unless the user named the disk."],
+    "features": ["`gdisk -l` lists partitions."],
+    "related": ["gdisk"],
+    "help": "gdisk --help"
+  },
+  "flashrom": {
+    "job": "Read or write flash chips with flashrom.",
+    "when": ["Reach for it when the user asks to dump or flash firmware."],
+    "avoid": ["Do not write flash unless the user named the target."],
+    "features": ["Hardware programmer tool."],
+    "related": ["flashrom"],
+    "help": "flashrom --help"
+  },
+  "bluetility": {
+    "job": "Inspect Bluetooth devices in Bluetility.",
+    "when": ["Reach for it when the user asks to browse Bluetooth devices."],
+    "avoid": ["Do not pair or unpair unless asked."],
+    "features": ["GUI Bluetooth browser."],
+    "related": ["bluetility"],
+    "help": "open -a Bluetility"
+  },
+  "usbtree": {
+    "job": "Show the live USB device tree.",
+    "when": ["Reach for it when a USB device is missing or needs identifying."],
+    "avoid": ["Do not leave the live view running unless asked."],
+    "features": ["Terminal USB tree."],
+    "related": ["usbtree"],
+    "help": "usbtree --help"
+  },
+  "dosbox": {
+    "job": "Run DOS programs in DOSBox.",
+    "when": ["Reach for it when the user asks to run a DOS program."],
+    "avoid": ["Do not start a long emulation session unless asked."],
+    "features": ["DOS emulator."],
+    "related": ["dosbox"],
+    "help": "dosbox --help"
+  },
+  "vault": {
+    "job": "Read and write secrets in HashiCorp Vault.",
+    "when": ["Reach for it when the job is Vault secrets or auth."],
+    "avoid": ["Do not print secret values."],
+    "features": ["`vault status` checks the server.", "`vault kv get` reads a secret path."],
+    "related": ["vault"],
+    "help": "vault --help"
+  },
+  "shellcheck": {
+    "job": "Lint a shell script with ShellCheck.",
+    "when": ["Reach for it when a bash or sh script needs a correctness check."],
+    "avoid": ["Do not rewrite a script solely to silence style warnings unless asked."],
+    "features": ["`shellcheck script.sh` reports findings."],
+    "related": ["shellcheck"],
+    "help": "shellcheck --help"
+  },
+  "platypus": {
+    "job": "Wrap a script as a macOS app with Platypus.",
+    "when": ["Reach for it when the user asks to make a Mac app from a script."],
+    "avoid": ["Do not create an app unless asked."],
+    "features": ["GUI script-to-app wrapper."],
+    "related": ["platypus"],
+    "help": "open -a Platypus"
+  },
+  "claude-devtools": {
+    "job": "Open Claude DevTools.",
+    "when": ["Reach for it when the user asks for Claude DevTools."],
+    "avoid": ["Prefer claude-code for agent work."],
+    "features": ["GUI companion around Claude."],
+    "related": ["claude-devtools", "claude-code"],
+    "help": "open -a claude-devtools"
+  },
+  "ollamac": {
+    "job": "Open the Ollamac GUI for local models.",
+    "when": ["Reach for it when the user asks to use Ollamac."],
+    "avoid": ["Prefer ollama for a one-shot local model command."],
+    "features": ["GUI around Ollama."],
+    "related": ["ollamac", "ollama"],
+    "help": "open -a Ollamac"
+  },
+  "gptline": {
+    "job": "Send a prompt through the gptline CLI.",
+    "when": ["Reach for it when the user asks to use gptline."],
+    "avoid": ["Do not send secrets in the prompt."],
+    "features": ["Needs OPENAI_API_KEY or OPENAI_KEY."],
+    "related": ["gptline"],
+    "help": "gptline --help"
+  },
+  "hermes-agent": {
+    "job": "Run the Hermes agent CLI.",
+    "when": ["Reach for it when the user asks to use hermes-agent."],
+    "avoid": ["Do not start a long agent session unless asked."],
+    "features": ["`--query` sends one prompt."],
+    "related": ["hermes-agent"],
+    "help": "hermes-agent --help"
+  },
+  "letta-code": {
+    "job": "Talk to Letta agents with the letta CLI.",
+    "when": ["Reach for it when the user asks to use Letta Code."],
+    "avoid": ["Do not start a long agent session unless asked."],
+    "features": ["The command is `letta`."],
+    "related": ["letta-code"],
+    "help": "letta --help"
+  },
+  "aoe": {
+    "job": "Manage coding-agent terminal sessions with aoe.",
+    "when": ["Reach for it when the user asks to monitor agent sessions in tmux."],
+    "avoid": ["Do not start extra agent sessions unless asked."],
+    "features": ["tmux session manager for coding agents."],
+    "related": ["aoe", "tmux"],
+    "help": "aoe --help"
+  },
+  "gastown": {
+    "job": "Manage multi-agent workspaces with Gas Town.",
+    "when": ["Reach for it when the user asks to use Gas Town or gt."],
+    "avoid": ["Do not create a new rig unless asked."],
+    "features": ["Manages multi-agent workspaces called rigs."],
+    "related": ["gastown"],
+    "help": "gastown --help"
+  },
+  "beads": {
+    "job": "Track issues and dependencies with beads.",
+    "when": ["Reach for it when the repo uses a beads issue tracker."],
+    "avoid": ["Do not close or rewrite issues unless asked."],
+    "features": ["Lightweight issue tracker with dependency support."],
+    "related": ["beads", "beads_viewer"],
+    "help": "beads --help"
+  },
+  "beads_viewer": {
+    "job": "Browse beads issues with bv.",
+    "when": ["Reach for bv when inspecting a beads tracker."],
+    "avoid": ["Prefer beads for creating or updating issues."],
+    "features": ["The command is `bv`."],
+    "related": ["beads_viewer", "beads"],
+    "help": "bv --help"
+  },
+  "antigravity": {
+    "job": "Open the Antigravity app.",
+    "when": ["Reach for it when the user asks to use Antigravity."],
+    "avoid": ["Do not start a long agent session unless asked."],
+    "features": ["GUI coding agent."],
+    "related": ["antigravity"],
+    "help": "open -a Antigravity"
+  },
+  "hyperwhisper": {
+    "job": "Dictate with HyperWhisper.",
+    "when": ["Reach for it when the user asks to transcribe speech in HyperWhisper."],
+    "avoid": ["Do not start recording unless asked."],
+    "features": ["GUI speech-to-text."],
+    "related": ["hyperwhisper"],
+    "help": "open -a HyperWhisper"
+  },
+  "intellij-idea-ce": {
+    "job": "Open a project in IntelliJ IDEA CE.",
+    "when": ["Reach for it when the user asks to open code in IntelliJ."],
+    "avoid": ["Prefer the agent's editor tools for a one-file read."],
+    "features": ["GUI Java and polyglot IDE."],
+    "related": ["intellij-idea-ce"],
+    "help": "open -a 'IntelliJ IDEA CE'"
+  },
+  "zed": {
+    "job": "Open a file or project in Zed.",
+    "when": ["Reach for it when the user asks to open code in Zed."],
+    "avoid": ["Prefer the agent's editor tools for a one-file read."],
+    "features": ["The command is `zed`."],
+    "related": ["zed"],
+    "help": "zed --help"
+  },
+  "timeular": {
+    "job": "Track time in Timeular.",
+    "when": ["Reach for it when the user asks to open Timeular."],
+    "avoid": ["Do not start or stop a timer unless asked."],
+    "features": ["GUI time tracker."],
+    "related": ["timeular"],
+    "help": "open -a Timeular"
+  },
+  "temporal": {
+    "job": "Manage Temporal workflows with the Temporal CLI.",
+    "when": ["Reach for it when the job is a Temporal workflow or local Temporal service."],
+    "avoid": ["Do not start a local Temporal service unless asked."],
+    "features": ["`temporal workflow list` inspects workflows."],
+    "related": ["temporal"],
+    "help": "temporal --help"
+  },
+  "vi-sql": {
+    "job": "Query a SQL database in the vi-sql TUI.",
+    "when": ["Reach for it when the user asks to browse SQL in a terminal UI."],
+    "avoid": ["Prefer psql, mysql, or sqlite3 for a one-shot query."],
+    "features": ["Terminal SQL client."],
+    "related": ["vi-sql", "sqlite"],
+    "help": "vi-sql --help"
+  },
+  "parquet-cli": {
+    "job": "Inspect Parquet files with parquet-cli.",
+    "when": ["Reach for parquet when the file is Parquet."],
+    "avoid": ["Do not rewrite a dataset unless asked."],
+    "features": ["The command is `parquet`."],
+    "related": ["parquet-cli"],
+    "help": "parquet --help"
+  },
+  "sqlworkbenchj": {
+    "job": "Open a database in SQL Workbench/J.",
+    "when": ["Reach for it when the user asks to inspect SQL in SQLWorkbenchJ."],
+    "avoid": ["Prefer a CLI client for a one-shot query."],
+    "features": ["GUI SQL client."],
+    "related": ["sqlworkbenchj"],
+    "help": "open -a SQLWorkbenchJ"
+  },
+  "sequel-pro-nightly": {
+    "job": "Open a MySQL database in Sequel Pro.",
+    "when": ["Reach for it when the user asks to browse MySQL in Sequel Pro."],
+    "avoid": ["Prefer mysql for a one-shot query."],
+    "features": ["GUI MySQL client."],
+    "related": ["sequel-pro-nightly", "mysql"],
+    "help": "open -a 'Sequel Pro'"
+  },
+  "hdfview": {
+    "job": "Inspect HDF files in HDFView.",
+    "when": ["Reach for it when the user asks to open an HDF file."],
+    "avoid": ["Do not rewrite the file unless asked."],
+    "features": ["GUI HDF browser."],
+    "related": ["hdfview"],
+    "help": "open -a HDFView"
+  },
+  "starship": {
+    "job": "Render or inspect the Starship shell prompt.",
+    "when": ["Reach for it when the job is the Starship prompt or its config."],
+    "avoid": ["Do not rewrite starship.toml unless asked."],
+    "features": ["`starship explain` shows prompt modules."],
+    "related": ["starship"],
+    "help": "starship --help"
+  },
+  "direnv": {
+    "job": "Load and unload a directory environment with direnv.",
+    "when": ["Reach for it when a repo has .envrc."],
+    "avoid": ["Do not allow a new .envrc unless asked."],
+    "features": ["`direnv status` shows the current state.", "`direnv exec . <cmd>` runs with the env loaded."],
+    "related": ["direnv"],
+    "help": "direnv --help"
+  },
+  "asitop": {
+    "job": "Watch Apple Silicon CPU and GPU usage with asitop.",
+    "when": ["Reach for it when the user asks for live Apple Silicon stats."],
+    "avoid": ["Do not leave the live view running unless asked."],
+    "features": ["Needs sudo for full counters."],
+    "related": ["asitop", "mactop", "btop"],
+    "help": "asitop --help"
+  },
+  "btop": {
+    "job": "Watch processes and resources with btop.",
+    "when": ["Reach for it when the user asks for a live process view."],
+    "avoid": ["Do not leave the live view running unless asked."],
+    "features": ["Terminal resource monitor."],
+    "related": ["btop", "mactop"],
+    "help": "btop --help"
+  },
+  "mactop": {
+    "job": "Watch Mac CPU, GPU, and power usage with mactop.",
+    "when": ["Reach for it when the user asks for live Mac hardware stats."],
+    "avoid": ["Do not leave the live view running unless asked."],
+    "features": ["Terminal Mac resource monitor."],
+    "related": ["mactop", "asitop", "btop"],
+    "help": "mactop --help"
+  },
+  "aria2": {
+    "job": "Download files with aria2.",
+    "when": ["Reach for aria2c when a download needs multiple connections or a metalink."],
+    "avoid": ["Prefer curl for a simple HTTP fetch."],
+    "features": ["The command is `aria2c`."],
+    "related": ["aria2", "curl", "wget"],
+    "help": "aria2c --help"
+  },
+  "dtrx": {
+    "job": "Extract an archive with dtrx.",
+    "when": ["Reach for it when an archive should unpack into its own directory."],
+    "avoid": ["Do not extract over existing files unless asked."],
+    "features": ["Handles many archive types with one command."],
+    "related": ["dtrx", "p7zip"],
+    "help": "dtrx --help"
+  },
+  "fracturedjson": {
+    "job": "Pretty-print JSON with FracturedJson.",
+    "when": ["Reach for fracjson when JSON should stay compact but readable."],
+    "avoid": ["Prefer jq when the job is a filter or rewrite."],
+    "features": ["The command is `fracjson`."],
+    "related": ["fracturedjson", "jq"],
+    "help": "fracjson --help"
+  },
+  "headson": {
+    "job": "Preview JSON or YAML with headson.",
+    "when": ["Reach for hson when a large JSON or YAML file needs a short preview."],
+    "avoid": ["Prefer jq when the job is a filter."],
+    "features": ["The command is `hson`."],
+    "related": ["headson", "jq"],
+    "help": "hson --help"
+  },
+  "hexd": {
+    "job": "Dump a file as hex with hexd.",
+    "when": ["Reach for it when the job is a hex dump."],
+    "avoid": ["Do not dump a huge file without a range."],
+    "features": ["`-r` limits the range."],
+    "related": ["hexd", "pixd"],
+    "help": "hexd -h"
+  },
+  "pixd": {
+    "job": "Preview an image in the terminal with pixd.",
+    "when": ["Reach for it when a small image preview belongs in the terminal."],
+    "avoid": ["Do not dump a huge image without a width limit."],
+    "features": ["`-w` sets width."],
+    "related": ["pixd", "hexd"],
+    "help": "pixd -h"
+  },
+  "lazyrsync": {
+    "job": "Drive rsync from the lazyrsync TUI.",
+    "when": ["Reach for it when the user asks for an rsync UI."],
+    "avoid": ["Prefer rsync itself for a named one-shot copy."],
+    "features": ["Terminal UI for rsync."],
+    "related": ["lazyrsync"],
+    "help": "lazyrsync --help"
+  },
+  "leaves": {
+    "job": "Find leftover project files with leaves.",
+    "when": ["Reach for it when looking for unused files in a tree."],
+    "avoid": ["Do not delete matches unless asked."],
+    "features": ["Scans a path for leftover files."],
+    "related": ["leaves"],
+    "help": "leaves --help"
+  },
+  "lynx": {
+    "job": "Fetch or browse a page in the Lynx text browser.",
+    "when": ["Reach for it when a page needs a text dump."],
+    "avoid": ["Prefer curl for an API or raw download."],
+    "features": ["`lynx -dump` prints a page as text."],
+    "related": ["lynx", "curl"],
+    "help": "lynx --help"
+  },
+  "mdless": {
+    "job": "Read Markdown in the terminal with mdless.",
+    "when": ["Reach for it when Markdown should be paged with formatting."],
+    "avoid": ["Prefer the agent's Read tool for ordinary Markdown inspection."],
+    "features": ["Markdown pager."],
+    "related": ["mdless", "markdown"],
+    "help": "mdless --help"
+  },
+  "mmv": {
+    "job": "Rename many files by wildcard with mmv.",
+    "when": ["Reach for it when a batch rename follows a pattern."],
+    "avoid": ["Do not rename unless the user asked; try `-n` first."],
+    "features": ["`-n` is a dry run."],
+    "related": ["mmv"],
+    "help": "mmv --help"
+  },
+  "mq": {
+    "job": "Filter Markdown with mq.",
+    "when": ["Reach for it when a Markdown file needs a jq-like query."],
+    "avoid": ["Prefer a Markdown parser when the job is rendering."],
+    "features": ["jq-like syntax for Markdown nodes."],
+    "related": ["mq", "markdown"],
+    "help": "mq --help"
+  },
+  "ttyrec": {
+    "job": "Record a terminal session with ttyrec.",
+    "when": ["Reach for it when the user asks to record a terminal session."],
+    "avoid": ["Do not start a recording unless asked."],
+    "features": ["Writes a ttyrec file."],
+    "related": ["ttyrec"],
+    "help": "ttyrec -h"
+  },
+  "sshpass": {
+    "job": "Supply an SSH password non-interactively with sshpass.",
+    "when": ["Reach for it only when a password SSH login is required and keys are unavailable."],
+    "avoid": ["Do not put a password on the command line in logs."],
+    "features": ["Reads the password from a file or environment."],
+    "related": ["sshpass"],
+    "help": "sshpass -h"
+  },
+  "cardinal-search": {
+    "job": "Search files in Cardinal.",
+    "when": ["Reach for it when the user asks to search in Cardinal."],
+    "avoid": ["Prefer rg for a repository text search."],
+    "features": ["GUI file search."],
+    "related": ["cardinal-search", "ripgrep"],
+    "help": "open -a Cardinal"
+  },
+  "zsh": {
+    "job": "Run a command in zsh.",
+    "when": ["Reach for it when a script or login shell must be zsh."],
+    "avoid": ["Do not change the user's login shell unless asked."],
+    "features": ["`zsh -lc` runs a login command."],
+    "related": ["zsh"],
+    "help": "zsh --help"
+  },
+  "ghostty": {
+    "job": "Open the Ghostty terminal.",
+    "when": ["Reach for it when the user asks to open Ghostty."],
+    "avoid": ["Do not change terminal config unless asked."],
+    "features": ["GUI terminal."],
+    "related": ["ghostty", "tmux"],
+    "help": "open -a Ghostty"
+  },
+  "iterm2@nightly": {
+    "job": "Open the nightly iTerm app.",
+    "when": ["Reach for it when the user asks to open iTerm nightly."],
+    "avoid": ["Do not change terminal config unless asked."],
+    "features": ["The app name is iTerm."],
+    "related": ["iterm2@nightly", "tmux"],
+    "help": "open -a iTerm"
+  },
+  "warp@preview": {
+    "job": "Open the Warp preview terminal.",
+    "when": ["Reach for it when the user asks to open Warp Preview."],
+    "avoid": ["Do not change terminal config unless asked."],
+    "features": ["The app name is WarpPreview."],
+    "related": ["warp@preview"],
+    "help": "open -a WarpPreview"
+  },
+  "gtk-gnutella": {
+    "job": "Share files on Gnutella with gtk-gnutella.",
+    "when": ["Reach for it when the user asks to use gtk-gnutella."],
+    "avoid": ["Do not start a share unless asked."],
+    "features": ["Gnutella client."],
+    "related": ["gtk-gnutella"],
+    "help": "gtk-gnutella --help"
+  },
+  "eiskaltdcpp": {
+    "job": "Share files on Direct Connect with EiskaltDC++.",
+    "when": ["Reach for it when the user asks to use EiskaltDC++."],
+    "avoid": ["Do not start a share unless asked."],
+    "features": ["GUI Direct Connect client."],
+    "related": ["eiskaltdcpp"],
+    "help": "open -a 'EiskaltDC++'"
+  },
+  "syncthing": {
+    "job": "Sync folders with the syncthing daemon.",
+    "when": ["Reach for it when the job is Syncthing folder sync from the shell."],
+    "avoid": ["Do not start the daemon unless asked."],
+    "features": ["`syncthing cli` talks to a running daemon."],
+    "related": ["syncthing", "syncthing-app"],
+    "help": "syncthing --help"
+  },
+  "syncthing-app": {
+    "job": "Open the Syncthing app.",
+    "when": ["Reach for it when the user asks to open Syncthing."],
+    "avoid": ["Prefer the syncthing CLI for a one-shot status read."],
+    "features": ["GUI Syncthing wrapper."],
+    "related": ["syncthing-app", "syncthing"],
+    "help": "open -a Syncthing"
+  },
+  "dropbox": {
+    "job": "Open Dropbox.",
+    "when": ["Reach for it when the user asks to open Dropbox."],
+    "avoid": ["Do not change sync settings unless asked."],
+    "features": ["GUI Dropbox client."],
+    "related": ["dropbox"],
+    "help": "open -a Dropbox"
+  },
+  "b2-tools": {
+    "job": "List and transfer Backblaze B2 files.",
+    "when": ["Reach for b2 when the job is a B2 bucket."],
+    "avoid": ["Do not delete remote files unless asked."],
+    "features": ["The command is `b2`.", "`b2 ls` lists buckets or files."],
+    "related": ["b2-tools"],
+    "help": "b2 --help"
+  },
+  "finicky": {
+    "job": "Route URLs to browsers with Finicky.",
+    "when": ["Reach for it when the user asks to change default URL routing."],
+    "avoid": ["Do not rewrite Finicky rules unless asked."],
+    "features": ["GUI URL router."],
+    "related": ["finicky"],
+    "help": "open -a Finicky"
+  },
+  "notion": {
+    "job": "Open Notion.",
+    "when": ["Reach for it when the user asks to open Notion."],
+    "avoid": ["Do not edit Notion pages unless asked."],
+    "features": ["GUI notes app."],
+    "related": ["notion"],
+    "help": "open -a Notion"
+  },
+  "skype": {
+    "job": "Open Skype.",
+    "when": ["Reach for it when the user asks to open Skype."],
+    "avoid": ["Do not start a call unless asked."],
+    "features": ["GUI chat and calling app."],
+    "related": ["skype"],
+    "help": "open -a Skype"
+  },
+  "halloy": {
+    "job": "Open the Halloy IRC client.",
+    "when": ["Reach for it when the user asks to use Halloy."],
+    "avoid": ["Prefer irssi for a terminal IRC session."],
+    "features": ["GUI IRC client."],
+    "related": ["halloy", "irssi"],
+    "help": "open -a Halloy"
+  },
+  "figlet": {
+    "job": "Render ASCII banner text with figlet.",
+    "when": ["Reach for it when the user asks for banner or ASCII-art text."],
+    "avoid": ["Do not use it for ordinary text output."],
+    "features": ["`figlet text` prints a banner."],
+    "related": ["figlet"],
+    "help": "figlet -h"
+  },
+  "brogue": {
+    "job": "Play Brogue.",
+    "when": ["Reach for it when the user asks to play Brogue."],
+    "avoid": ["Do not start a game unless asked."],
+    "features": ["Terminal roguelike."],
+    "related": ["brogue", "angband-app"],
+    "help": "brogue --help"
+  },
+  "angband-app": {
+    "job": "Play Angband.",
+    "when": ["Reach for it when the user asks to play Angband."],
+    "avoid": ["Do not start a game unless asked."],
+    "features": ["GUI Angband app."],
+    "related": ["angband-app", "brogue"],
+    "help": "open -a Angband"
+  },
+  "docker": {
+    "job": "Build and run containers with Docker.",
+    "when": ["Reach for it when the job is a Docker image or container."],
+    "avoid": ["Do not prune images or volumes unless asked."],
+    "features": ["`docker ps` lists containers.", "`docker compose` is the Compose plugin."],
+    "related": ["docker", "docker-compose", "orbstack"],
+    "help": "docker --help"
+  },
+  "qemu": {
+    "job": "Run or inspect virtual machines with QEMU.",
+    "when": ["Reach for it when the job needs a QEMU VM or disk image."],
+    "avoid": ["Do not start a VM unless asked."],
+    "features": ["`qemu-img` inspects disk images.", "`qemu-system-aarch64` runs an ARM VM."],
+    "related": ["qemu"],
+    "help": "qemu-system-aarch64 --help"
+  },
+  "captain": {
+    "job": "Manage containers in Captain.",
+    "when": ["Reach for it when the user asks to use Captain."],
+    "avoid": ["Prefer docker for a one-shot container command."],
+    "features": ["GUI container manager."],
+    "related": ["captain", "docker"],
+    "help": "open -a Captain"
+  },
+  "eksctl": {
+    "job": "Create and inspect Amazon EKS clusters.",
+    "when": ["Reach for it when the job is an EKS cluster."],
+    "avoid": ["Do not create or delete a cluster unless asked."],
+    "features": ["`eksctl get cluster` lists clusters."],
+    "related": ["eksctl", "kubectl"],
+    "help": "eksctl --help"
+  },
+  "kubevious": {
+    "job": "Inspect Kubernetes configs with Kubevious.",
+    "when": ["Reach for it when the user asks to validate Kubernetes manifests with Kubevious."],
+    "avoid": ["Do not apply cluster changes unless asked."],
+    "features": ["Kubernetes config analyzer."],
+    "related": ["kubevious", "kubectl"],
+    "help": "kubevious --help"
+  },
+  "kustomizer": {
+    "job": "Build Kubernetes delivery workflows with Kustomizer.",
+    "when": ["Reach for it when the user asks to use Kustomizer."],
+    "avoid": ["Do not apply cluster changes unless asked."],
+    "features": ["Kubernetes continuous delivery helper."],
+    "related": ["kustomizer", "kubectl"],
+    "help": "kustomizer --help"
+  },
+  "lens": {
+    "job": "Inspect a Kubernetes cluster in Lens.",
+    "when": ["Reach for it when the user asks to open Lens."],
+    "avoid": ["Prefer kubectl for a one-shot cluster read."],
+    "features": ["GUI Kubernetes IDE."],
+    "related": ["lens", "kubectl"],
+    "help": "open -a Lens"
+  },
+  "bruno": {
+    "job": "Send API requests in Bruno.",
+    "when": ["Reach for it when the user asks to open a Bruno collection."],
+    "avoid": ["Prefer curl for a one-shot HTTP request."],
+    "features": ["GUI API client."],
+    "related": ["bruno", "postman", "curl"],
+    "help": "open -a Bruno"
+  },
+  "iperf": {
+    "job": "Measure network throughput with iperf.",
+    "when": ["Reach for it when the user asks to test bandwidth between hosts."],
+    "avoid": ["Do not start a server on a public interface unless asked."],
+    "features": ["`iperf -s` listens.", "`iperf -c host` tests a server."],
+    "related": ["iperf"],
+    "help": "iperf --help"
+  },
+  "zmap": {
+    "job": "Scan a network range with ZMap.",
+    "when": ["Reach for it when the user asks for a fast network scan."],
+    "avoid": ["Do not scan a network the user does not control."],
+    "features": ["Internet-scale SYN scanner."],
+    "related": ["zmap", "nmap"],
+    "help": "zmap --help"
+  },
+  "caddy": {
+    "job": "Serve HTTP with Caddy.",
+    "when": ["Reach for it when the job is a Caddyfile or local Caddy server."],
+    "avoid": ["Do not start a public server unless asked."],
+    "features": ["`caddy run` starts the server.", "`caddy fmt` rewrites a Caddyfile."],
+    "related": ["caddy"],
+    "help": "caddy --help"
+  },
+  "mkcert": {
+    "job": "Make a local development TLS certificate with mkcert.",
+    "when": ["Reach for it when a local HTTPS server needs a trusted cert."],
+    "avoid": ["Do not install a new local CA unless asked."],
+    "features": ["`mkcert example.test` writes a cert and key."],
+    "related": ["mkcert"],
+    "help": "mkcert --help"
+  },
+  "bitwarden": {
+    "job": "Open the Bitwarden password manager.",
+    "when": ["Reach for it when the user asks to open Bitwarden."],
+    "avoid": ["Prefer bw for a one-shot vault read."],
+    "features": ["GUI password manager."],
+    "related": ["bitwarden", "bitwarden-cli"],
+    "help": "open -a Bitwarden"
+  },
+  "bitwarden-cli": {
+    "job": "Read the Bitwarden vault from the shell.",
+    "when": ["Reach for bw when a job needs a Bitwarden item."],
+    "avoid": ["Do not print secrets."],
+    "features": ["The command is `bw`.", "`bw status` shows lock state."],
+    "related": ["bitwarden-cli", "bitwarden"],
+    "help": "bw --help"
+  },
+  "tunnelbear": {
+    "job": "Open TunnelBear VPN.",
+    "when": ["Reach for it when the user asks to use TunnelBear."],
+    "avoid": ["Do not connect or disconnect unless asked."],
+    "features": ["GUI VPN client."],
+    "related": ["tunnelbear"],
+    "help": "open -a TunnelBear"
+  },
+  "foks": {
+    "job": "Manage FOKS keys and groups.",
+    "when": ["Reach for it when the user asks to use FOKS."],
+    "avoid": ["Do not rotate or share keys unless asked."],
+    "features": ["Federated key sharing CLI."],
+    "related": ["foks"],
+    "help": "foks --help"
+  },
+  "mcrypt": {
+    "job": "Encrypt or decrypt a file with mcrypt.",
+    "when": ["Reach for it when a file was encrypted with mcrypt."],
+    "avoid": ["Do not decrypt files unless asked."],
+    "features": ["Classic file encryption tool."],
+    "related": ["mcrypt"],
+    "help": "mcrypt --help"
+  },
+  "git": {
+    "job": "Inspect and change a Git repository.",
+    "when": ["Reach for it for status, diff, log, branch, and commit work."],
+    "avoid": ["Do not force-push or rewrite published history unless asked."],
+    "features": ["`git status` and `git diff` are the safe first reads.", "`git log` shows history."],
+    "related": ["git", "gh", "git-delta"],
+    "help": "git --help"
+  },
+  "bfg": {
+    "job": "Remove large or private files from Git history with BFG.",
+    "when": ["Reach for it when the user asks to strip blobs or secrets from history."],
+    "avoid": ["Do not rewrite history unless asked."],
+    "features": ["Faster alternative to git filter-branch for blob removal."],
+    "related": ["bfg", "git"],
+    "help": "bfg --help"
+  },
+  "lucky-commit": {
+    "job": "Find a Git commit hash with a chosen prefix.",
+    "when": ["Reach for lucky_commit when the user asks for a vanity commit hash."],
+    "avoid": ["Do not rewrite commits unless asked."],
+    "features": ["The command is `lucky_commit`."],
+    "related": ["lucky-commit", "git"],
+    "help": "lucky_commit --help"
+  },
+  "intltool": {
+    "job": "Merge translations with intltool.",
+    "when": ["Reach for intltool-merge when a build needs translated XML or desktop files."],
+    "avoid": ["Do not rewrite translation files unless asked."],
+    "features": ["The usual command is `intltool-merge`."],
+    "related": ["intltool"],
+    "help": "intltool-merge --help"
+  },
+  "docutils": {
+    "job": "Convert reStructuredText with Docutils.",
+    "when": ["Reach for it when the file is reStructuredText."],
+    "avoid": ["Prefer a project build tool when docs already have one."],
+    "features": ["`rst2html` converts to HTML."],
+    "related": ["docutils"],
+    "help": "docutils --help"
+  },
+  "ripgrep": {
+    "job": "Search file contents quickly with ripgrep.",
+    "when": ["Reach for rg when searching a repository or tree."],
+    "avoid": ["Do not use recursive grep when rg is installed."],
+    "features": ["The command is `rg`.", "`-l` lists files.", "`--hidden` includes dotfiles."],
+    "related": ["ripgrep", "the_silver_searcher", "ack"],
+    "help": "rg --help"
+  },
+  "gcc": {
+    "job": "Compile C or C++ with gcc.",
+    "when": ["Reach for it when a build asks for gcc."],
+    "avoid": ["Prefer the project's build system when one exists."],
+    "features": ["On this Mac, `gcc` may be Apple clang."],
+    "related": ["gcc", "cmake"],
+    "help": "gcc --help"
+  },
+  "go-task": {
+    "job": "Run Taskfile tasks.",
+    "when": ["Reach for task when the repo has a Taskfile."],
+    "avoid": ["Do not invent task names; list them first."],
+    "features": ["The command is `task`.", "`task --list` shows tasks."],
+    "related": ["go-task"],
+    "help": "task --help"
+  },
+  "cargo-make": {
+    "job": "Run Makefile.toml tasks with cargo-make.",
+    "when": ["Reach for it when the repo has Makefile.toml."],
+    "avoid": ["Prefer cargo for ordinary Rust build and test."],
+    "features": ["`cargo make` or `makers` runs tasks."],
+    "related": ["cargo-make"],
+    "help": "cargo-make --help"
+  },
+  "pkgconf": {
+    "job": "Read compiler and linker flags from pkgconf.",
+    "when": ["Reach for it when a build needs library flags from .pc files."],
+    "avoid": ["Do not invent library names; query pkgconf."],
+    "features": ["`pkgconf --libs --cflags <lib>` prints flags."],
+    "related": ["pkgconf"],
+    "help": "pkgconf --help"
+  },
+  "sphinx-doc": {
+    "job": "Build Sphinx documentation.",
+    "when": ["Reach for sphinx-build when the docs are Sphinx."],
+    "avoid": ["Do not publish docs unless asked."],
+    "features": ["The command is `sphinx-build`."],
+    "related": ["sphinx-doc"],
+    "help": "sphinx-build --help"
+  },
+  "stanford-corenlp": {
+    "job": "Run Stanford CoreNLP.",
+    "when": ["Reach for it when the job is CoreNLP annotation."],
+    "avoid": ["Do not start a long server unless asked."],
+    "features": ["The command is `corenlp.sh`."],
+    "related": ["stanford-corenlp"],
+    "help": "corenlp.sh -help"
+  },
+  "omnigraffle": {
+    "job": "Draw diagrams in OmniGraffle.",
+    "when": ["Reach for it when the user asks to open OmniGraffle."],
+    "avoid": ["Prefer a text diagram tool when the source is already text."],
+    "features": ["GUI diagram editor."],
+    "related": ["omnigraffle", "drawio"],
+    "help": "open -a OmniGraffle"
+  },
+  "rive": {
+    "job": "Open a Rive animation.",
+    "when": ["Reach for it when the user asks to open Rive."],
+    "avoid": ["Do not edit an animation unless asked."],
+    "features": ["GUI Rive editor."],
+    "related": ["rive"],
+    "help": "open -a Rive"
+  },
+  "calibre": {
+    "job": "Convert or manage ebooks with calibre.",
+    "when": ["Reach for ebook-convert when an ebook must change format."],
+    "avoid": ["Do not rewrite a library unless asked."],
+    "features": ["The conversion command is `ebook-convert`."],
+    "related": ["calibre"],
+    "help": "ebook-convert --help"
+  },
+  "pdf-squeezer": {
+    "job": "Compress a PDF with PDF Squeezer.",
+    "when": ["Reach for it when the user asks to shrink a PDF in PDF Squeezer."],
+    "avoid": ["Do not overwrite the original unless asked."],
+    "features": ["GUI PDF compressor."],
+    "related": ["pdf-squeezer"],
+    "help": "open -a 'PDF Squeezer'"
+  },
+  "moodle-dl": {
+    "job": "Download Moodle course files with moodle-dl.",
+    "when": ["Reach for it when the user asks to fetch Moodle materials."],
+    "avoid": ["Do not download a whole course unless asked."],
+    "features": ["Moodle downloader."],
+    "related": ["moodle-dl"],
+    "help": "moodle-dl --help"
+  },
+  "dezoomify-cli": {
+    "job": "Download a zoomable image with dezoomify-cli.",
+    "when": ["Reach for it when an image is served as tiles."],
+    "avoid": ["Do not bulk-download unless asked."],
+    "features": ["Takes an image URL and an output path."],
+    "related": ["dezoomify-cli"],
+    "help": "dezoomify-cli --help"
+  },
+  "sitefetch": {
+    "job": "Fetch a site with sitefetch.",
+    "when": ["Reach for it when the user asks to download a site with sitefetch."],
+    "avoid": ["Do not crawl a site unless asked."],
+    "features": ["`sitefetch <url>` fetches a site."],
+    "related": ["sitefetch"],
+    "help": "sitefetch --help"
+  },
+  "pdfcrack": {
+    "job": "Recover a PDF password with pdfcrack.",
+    "when": ["Reach for it only when the user asks to recover a password for a PDF they own."],
+    "avoid": ["Do not crack a PDF the user does not own."],
+    "features": ["`pdfcrack -f file.pdf` starts a recovery."],
+    "related": ["pdfcrack"],
+    "help": "pdfcrack --help"
+  },
+  "podcast-dl": {
+    "job": "Download podcast episodes with podcast-dl.",
+    "when": ["Reach for it when the user asks to fetch a podcast feed."],
+    "avoid": ["Do not download a whole archive unless asked."],
+    "features": ["Podcast downloader."],
+    "related": ["podcast-dl", "yt-dlp"],
+    "help": "podcast-dl --help"
+  },
+  "gsl": {
+    "job": "Generate sample numbers with GSL tools.",
+    "when": ["Reach for gsl-randist when a job needs GSL random samples."],
+    "avoid": ["Do not treat the samples as cryptographic randomness."],
+    "features": ["The discovered command is `gsl-randist`."],
+    "related": ["gsl"],
+    "help": "gsl-randist --help"
+  },
+  "libzip": {
+    "job": "Inspect or edit a zip archive with ziptool.",
+    "when": ["Reach for ziptool when a zip needs a low-level listing or edit."],
+    "avoid": ["Prefer unzip for a simple extract."],
+    "features": ["The command is `ziptool`."],
+    "related": ["libzip", "p7zip"],
+    "help": "ziptool -h"
+  },
+  "libiconv": {
+    "job": "Convert text encodings with GNU iconv.",
+    "when": ["Reach for it when a file needs an encoding conversion."],
+    "avoid": ["Do not overwrite the source file unless asked."],
+    "features": ["Homebrew libiconv is keg-only; run the Command on this card."],
+    "related": ["libiconv"],
+    "help": "iconv --help"
+  },
+  "libpq": {
+    "job": "Query PostgreSQL with the libpq psql client.",
+    "when": ["Reach for it when psql is needed and a Postgres keg is not the chosen client."],
+    "avoid": ["Prefer the project's Postgres version when one is pinned."],
+    "features": ["Homebrew libpq is keg-only; run the Command on this card."],
+    "related": ["libpq", "postgresql@16"],
+    "help": "psql --help"
+  },
+  "glib": {
+    "job": "Generate GLib enum types with glib-mkenums.",
+    "when": ["Reach for it when a GLib build needs enum sources."],
+    "avoid": ["Do not rewrite generated files unless asked."],
+    "features": ["The discovered command is `glib-mkenums`."],
+    "related": ["glib"],
+    "help": "glib-mkenums --help"
+  },
+  "libusbmuxd": {
+    "job": "Forward an iOS device port with iproxy.",
+    "when": ["Reach for iproxy when a local port must reach a USB-connected iOS device."],
+    "avoid": ["Do not leave a proxy running unless asked."],
+    "features": ["The command is `iproxy`."],
+    "related": ["libusbmuxd", "libimobiledevice"],
+    "help": "iproxy --help"
+  },
+  "libgit2": {
+    "job": "Inspect a Git repository with the git2 CLI.",
+    "when": ["Reach for git2 when the job specifically wants libgit2."],
+    "avoid": ["Prefer git for ordinary repository work."],
+    "features": ["The command is `git2`."],
+    "related": ["libgit2", "git"],
+    "help": "git2 --help"
+  },
+  "dash": {
+    "job": "Look up API docs in Dash.",
+    "when": ["Reach for it when the user asks to search Dash."],
+    "avoid": ["Prefer live --help for a CLI flag list."],
+    "features": ["GUI documentation browser."],
+    "related": ["dash"],
+    "help": "open -a Dash"
+  }
+}
